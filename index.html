@@ -2,170 +2,1979 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WuoYbUupjFiU2YqNyVv5ylJQUuQ1oUsUGPmvzAQN4W0='; style-src 'sha256-nWs0Ov9PCZJk/Hb0XuOc/nZEoA+utmIIz4jks+HbwjU='; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
-<title>节点工作台 · Xray 配置</title>
-<style>
-:root {color-scheme:light;--ink:#19332b;--muted:#506359;--green:#215a44;--line:#cfd9cc;--paper:#f5f6ef;--card:#fffefa;font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
-* {box-sizing:border-box} [hidden]{display:none!important} body{margin:0;background:var(--paper);color:var(--ink)} button,input,textarea,select{font:inherit} button{cursor:pointer} button:disabled{opacity:.48;cursor:default} :focus-visible{outline:3px solid #348082;outline-offset:3px}
-header{border-bottom:1px solid var(--line);background:var(--card)}.bar,main{width:min(calc(100% - 2.5rem),67rem);margin:auto}.bar{min-height:4.3rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}.brand,.local{display:inline-flex;align-items:center;gap:.6rem}.brand{font-weight:750;letter-spacing:.035em}.symbol{width:2rem;height:2rem;border-radius:.55rem;background:#194c38;display:inline-flex;align-items:center;justify-content:center;gap:2px}.symbol i{width:3px;background:#c8ec99;height:10px;transform:skewY(-18deg)}.symbol i:nth-child(2){height:16px}.symbol i:last-child{height:6px}.local{font-size:.78rem;color:var(--muted)}.local:before{content:"";width:.47rem;height:.47rem;border-radius:50%;background:#5a9163}
-main{padding:clamp(2.2rem,5vw,4.7rem) 0 4rem}h1,h2,p{margin:0}h1{font-size:clamp(2rem,4.3vw,3.2rem);line-height:1.22;letter-spacing:-.055em}h2{font-size:1.25rem;line-height:1.35}.intro{margin:.75rem 0 1.8rem;color:var(--muted);max-width:43rem}.columns{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(0,1fr);gap:1.15rem;align-items:start}.card{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:clamp(1.1rem,2.9vw,2rem)}.card-title{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:1.2rem}.link-button{border:0;background:transparent;color:var(--green);font-weight:600;font-size:.83rem;padding:.3rem .15rem;text-decoration:underline;text-underline-offset:.21em}.grid{display:grid;grid-template-columns:minmax(0,1fr) 7.1rem;gap:.88rem .85rem}.full{grid-column:1/-1}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}
-label{display:block;color:var(--ink);font-size:.84rem;font-weight:650;margin:0 0 .28rem}input,textarea,select{width:100%;min-width:0;border:1px solid #aebdaf;color:var(--ink);background:white;border-radius:.46rem;min-height:2.7rem;padding:.48rem .65rem;font-size:.94rem}input::placeholder,textarea::placeholder{color:#738078}textarea{resize:vertical;overflow-wrap:anywhere}code,.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}input.mono,textarea.mono{font-size:.85rem}.hint,.sub{color:var(--muted);font-size:.83rem}.hint{margin:.3rem 0 0}.sub{margin:.55rem 0 1rem}.more{border-top:1px solid var(--line);margin:1.1rem 0}.more summary{cursor:pointer;padding:.7rem 0;color:var(--green);font-size:.86rem}.actions{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem}.btn{border:1px solid #a9baac;background:var(--card);color:var(--ink);padding:.52rem .9rem;min-height:2.65rem;font-size:.9rem;font-weight:650;border-radius:.45rem}.btn:hover:not(:disabled){background:#e8efe2}.primary{background:var(--green);border-color:var(--green);color:white}.primary:hover:not(:disabled){background:#174734}.importer{background:#f0f4e9;border:1px solid var(--line);border-radius:.6rem;padding:.9rem;margin-bottom:1.2rem}.importer .btn{margin-top:.4rem}
-.result{position:relative;border-top:4px solid var(--green)}.empty{display:flex;align-items:center;gap:.86rem;padding:1.05rem;background:#eff3e9;border:1px dashed #beccbb;border-radius:.65rem;color:var(--muted);font-size:.88rem}.empty-mark{display:inline-grid;place-items:center;flex:none;width:2rem;height:2rem;border:1px solid #91ae95;border-radius:50%;color:#567c58;font-weight:600}.guide{border-top:1px solid var(--line);margin-top:1.35rem;padding-top:1rem;font-size:.86rem;color:var(--muted)}.guide strong{color:var(--ink)}.guide p+p{margin-top:.55rem}.out{margin-top:.7rem}.notice{font-size:.88rem;margin-top:.7rem;color:#2a6740;word-break:break-word}.notice.error{color:#9d3428}.json-output{max-height:14rem}.footer-note{margin-top:1rem;color:var(--muted);font-size:.8rem}
-@media(max-width:47rem){.columns{grid-template-columns:1fr}.bar,main{width:min(calc(100% - 1.5rem),40rem)}main{padding-top:2rem}.intro{margin-bottom:1.15rem}}@media(max-width:23rem){.grid{grid-template-columns:minmax(0,1fr) 5rem}.pair{grid-template-columns:1fr}.bar{gap:.4rem}.local{font-size:.71rem}}
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7ggyIXnCL3oq+TtfJmX0sxtwzB6g1ZKngQixK1BFLMQ='; style-src 'sha256-NFUtZWyr9E0vEZa3ao+qBIpz1C4V5KPAAZmP3OVPV2g=' 'sha256-+VwViPNAKKK7cX7e/26PK9gIQo2+oe30RA35QYGN5Hs=' 'sha256-nR44U7AwkzZpBc6+ACyF+zFbZe4BvWWHMwN+v/1IgTU='; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
+<title>登录 · 个人 VPS</title>
+<style id="css-login" media="all">
+@charset "UTF-8";
+:root {
+  color-scheme: light;
+  --background: #fafafa;
+  --text: #191919;
+  --muted: #858585;
+  --border: #dedede;
+  --field: #fff;
+  --focus: #777;
+  --button: #202020;
+  --button-text: #fff;
+  --danger: #b33737;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --background: #111;
+    --text: #ededed;
+    --muted: #888;
+    --border: #343434;
+    --field: #181818;
+    --focus: #aaa;
+    --button: #e8e8e8;
+    --button-text: #171717;
+    --danger: #ef9494;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #111;
+  --text: #ededed;
+  --muted: #888;
+  --border: #343434;
+  --field: #181818;
+  --focus: #aaa;
+  --button: #e8e8e8;
+  --button-text: #171717;
+  --danger: #ef9494;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 64px 24px;
+  background: var(--background);
+  color: var(--text);
+  font: 14px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select { font: inherit; }
+button { cursor: pointer; touch-action: manipulation; }
+button:disabled { opacity: .5; cursor: wait; }
+[hidden] { display: none !important; }
+.login-panel { width: 100%; max-width: 320px; }
+header { margin-bottom: 36px; text-align: center; }
+h1 { margin: 0; font-size: 24px; font-weight: 550; letter-spacing: .02em; }
+.intro { margin: 16px 0 0; color: var(--muted); font-size: 12px; line-height: 1.9; text-wrap: pretty; }
+.field + .field { margin-top: 20px; }
+label { display: block; margin-bottom: 8px; font-size: 12px; font-weight: 500; }
+input, select {
+  width: 100%; min-width: 0; height: 46px; padding: 0 13px;
+  border: 1px solid var(--border); border-radius: 5px;
+  background: var(--field); color: var(--text);
+  outline: none; transition: border-color .15s;
+}
+input::placeholder { color: var(--muted); font-size: 13px; }
+input:focus, select:focus { border-color: var(--focus); }
+input:-webkit-autofill {
+  -webkit-text-fill-color: var(--text);
+  -webkit-box-shadow: 0 0 0 1000px var(--field) inset;
+  caret-color: var(--text);
+}
+.password-wrap { position: relative; }
+.password-wrap input { padding-right: 60px; }
+#show-password {
+  position: absolute; right: 5px; top: 5px;
+  min-width: 46px; height: 36px; padding: 0 8px;
+  border: 0; border-radius: 3px; background: transparent;
+  color: var(--muted); font-size: 12px;
+}
+#show-password:hover { color: var(--text); }
+.submit {
+  width: 100%; min-height: 45px; margin-top: 28px; padding: 11px 16px;
+  border: 1px solid transparent; border-radius: 5px;
+  background: var(--button); color: var(--button-text);
+  font-size: 13px; font-weight: 550; letter-spacing: .05em;
+}
+.submit:hover:not(:disabled) { opacity: .88; }
+.support { margin: 24px 0 0; text-align: center; color: var(--muted); font-size: 11px; }
+.form-error { margin: 14px 0 0; color: var(--danger); font-size: 12px; }
+.theme-toggle {
+  position: fixed; top: 22px; right: 22px;
+  display: grid; place-items: center; width: 36px; height: 36px;
+  padding: 8px; border: 0; border-radius: 50%;
+  background: transparent; color: var(--muted);
+}
+.theme-toggle:hover { color: var(--text); }
+.theme-toggle svg { width: 18px; height: 18px; }
+.theme-toggle circle { fill: none; stroke: currentColor; stroke-width: 1.2; }
+.theme-toggle path { fill: currentColor; }
+button:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+@media (max-width: 480px) {
+  .theme-toggle { top: 14px; right: 14px; }
+  input, select { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+#screen { display: contents; }
+</style>
+<style id="css-dashboard" media="not all">
+:root {
+  color-scheme: dark;
+  --bg: #111923;
+  --surface: #1b2735;
+  --subtle: #14202e;
+  --line: #2c3a4a;
+  --text: #edf2f7;
+  --muted: #9aaabd;
+  --accent: #22b899;
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "Microsoft YaHei",
+    sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  line-height: 1.5;
+  background: radial-gradient(ellipse at top, #1b2738, var(--bg) 75%);
+  min-height: 100vh;
+}
+button,
+input,
+a,
+summary {
+  -webkit-tap-highlight-color: transparent;
+}
+button,
+input {
+  font: inherit;
+}
+button,
+a,
+summary {
+  touch-action: manipulation;
+}
+[hidden] {
+  display: none !important;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: 20px;
+  letter-spacing: -0.4px;
+}
+h2 {
+  font-size: 14px;
+  font-weight: 600;
+}
+.muted {
+  color: var(--muted);
+  font-size: 12px;
+}
+main {
+  max-width: 1460px;
+  margin: auto;
+  padding: 24px 28px;
+  display: grid;
+  gap: 16px;
+}
+header,
+.brand,
+.header-actions,
+.panel-head,
+.card-head,
+.subscription,
+.subscription-actions,
+.chart-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+header,
+.panel-head,
+.card-head {
+  justify-content: space-between;
+}
+header {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #1c4d50;
+  color: #7ee1ce;
+  font-size: 24px;
+  font-weight: 700;
+}
+.brand p {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.header-actions {
+  gap: 8px;
+}
+.header-actions > span {
+  margin-right: 8px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  text-decoration: none;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 9px 14px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  transition: background 0.15s;
+}
+.primary {
+  background: #159f86;
+  color: #fff;
+}
+.primary:hover {
+  background: #1bb59a;
+}
+.secondary {
+  background: #243449;
+  border-color: #3a4b60;
+}
+.secondary:hover {
+  background: #30435b;
+}
+.quiet {
+  background: transparent;
+  color: var(--muted);
+  border-color: var(--line);
+}
+.quiet:hover {
+  background: #243449;
+  color: var(--text);
+}
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.btn[aria-disabled="true"] {
+  pointer-events: none;
+}
+.panel,
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.panel {
+  padding: 18px 20px;
+}
+.subscription {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+}
+.subscription-body {
+  display: grid;
+  grid-template-columns: minmax(280px, 5fr) minmax(0, 7fr);
+  gap: 0 28px;
+  align-items: start;
+}
+.subscription-step {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  align-content: start;
+}
+.subscription-add {
+  border-left: 1px solid var(--line);
+  padding-left: 28px;
+}
+.step-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.step-no {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #1c4d50;
+  color: #7ee1ce;
+  font-size: 12px;
+}
+.client-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.client-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 6px 10px 6px 34px;
+  text-align: left;
+  color: var(--text);
+  background: var(--subtle);
+  border: 1px solid #3a4b60;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.client-card:hover {
+  border-color: #6b829d;
+  background: #1a2a3c;
+}
+.client-card:focus-visible {
+  outline: 2px solid #7ee1ce;
+  outline-offset: 2px;
+}
+.client-card[aria-pressed="true"] {
+  background: rgba(34, 184, 153, 0.14);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.client-card::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  width: 16px;
+  height: 16px;
+  margin-top: -8px;
+  border: 2px solid #6b829d;
+  border-radius: 50%;
+}
+.client-card[aria-pressed="true"]::before {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+.client-card[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 5px);
+  left: 16px;
+  width: 4px;
+  height: 8px;
+  border: solid #0d1b24;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.client-name {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.client-card[aria-pressed="true"] .client-name {
+  font-weight: 700;
+}
+.client-name small {
+  display: inline-block;
+  white-space: nowrap;
+  margin-left: 4px;
+  font-size: 10px;
+  font-weight: 500;
+  color: #e9b45a;
+}
+.client-name .recommend {
+  color: #7ee1ce;
+}
+.client-platform {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.usage-note {
+  margin: -4px 2px 0;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.sub-warning {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #ff6b6b;
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.subscription-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.sub-link {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+.sub-label {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.sub-link input {
+  min-width: 0;
+  width: 100%;
+  background: var(--subtle);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 12px;
+}
+.sub-link button {
+  padding: 7px 10px;
+}
+.stat-cards {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr 1fr;
+  gap: 14px;
+}
+.card {
+  padding: 17px 18px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.card-head {
+  min-height: 22px;
+  gap: 8px;
+}
+.card-head h2 {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+.card-value {
+  font-size: 25px;
+  letter-spacing: -0.5px;
+  font-weight: 650;
+  line-height: 1.35;
+  margin: 18px 0 12px;
+  white-space: nowrap;
+}
+.quota-card .card-value {
+  font-size: 21px;
+  margin-top: 14px;
+}
+.quota-limit {
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.card-foot {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+.card-foot strong {
+  font-weight: 500;
+  color: #67cfba;
+}
+.meter {
+  height: 4px;
+  background: #101c29;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.meter > div {
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+  transition: width 0.25s;
+}
+.expiry-value {
+  font-size: 23px;
+}
+.panel-head {
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.panel-head p {
+  margin-top: 4px;
+}
+.chart-controls {
+  gap: 16px;
+}
+.segmented {
+  display: flex;
+  background: var(--subtle);
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  gap: 2px;
+}
+.segmented button {
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  border-radius: 5px;
+  padding: 6px 11px;
+  cursor: pointer;
+  font-size: 12px;
+}
+.segmented button[aria-pressed="true"] {
+  background: #314359;
+  color: var(--text);
+}
+.chart-bars {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  height: 96px;
+  border-bottom: 1px solid var(--line);
+  padding-top: 8px;
+}
+.bar-col {
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  border: 0;
+  border-radius: 5px 5px 0 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.bar-body {
+  width: min(70%, 36px);
+  background: #1bac91;
+  border-radius: 4px 4px 0 0;
+  transition: height 0.2s;
+  min-height: 0;
+}
+.bar-col:hover .bar-body,
+.bar-col:focus-visible .bar-body {
+  background: #54d3b8;
+}
+.chart-axis {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 9px;
+}
+.daily-panel {
+  padding: 0;
+}
+.daily-panel > summary {
+  cursor: pointer;
+  padding: 15px 20px;
+  font-size: 13px;
+  color: #c9d7e4;
+}
+.daily-panel > summary span {
+  margin-left: 10px;
+  font-size: 11px;
+}
+.table-wrap {
+  padding: 0 20px 16px;
+  max-height: 300px;
+  overflow: auto;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+  white-space: nowrap;
+  font-size: 12px;
+}
+th {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 500;
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+}
+th,
+td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+}
+th:not(:first-child),
+td:not(:first-child) {
+  text-align: right;
+}
+td:last-child {
+  font-weight: 600;
+}
+.notice {
+  border: 1px solid #846936;
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: #f2ce89;
+  background: #493c252e;
+  font-size: 12px;
+}
+.notice.danger {
+  color: #ffb1a3;
+  border-color: #8c4c43;
+  background: #63342c2e;
+}
+footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 10px;
+  color: var(--muted);
+}
+#toast {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  max-width: calc(100vw - 32px);
+  padding: 10px 18px;
+  background: #263a49;
+  border: 1px solid #4a6e7c;
+  border-radius: 9px;
+  box-shadow: 0 5px 20px #0005;
+  font-size: 13px;
+}
+#chart-tooltip {
+  position: fixed;
+  z-index: 40;
+  pointer-events: none;
+  padding: 10px 13px;
+  background: #101b29;
+  border: 1px solid #496077;
+  border-radius: 8px;
+  font-size: 12px;
+  box-shadow: 0 5px 20px #0005;
+}
+#chart-tooltip small {
+  display: block;
+  color: var(--muted);
+  margin-top: 4px;
+}
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible,
+input:focus-visible {
+  outline: 2px solid #6aaeff;
+  outline-offset: 3px;
+}
+@media (min-width: 1000px) and (max-height: 800px) {
+  main {
+    padding-top: 16px;
+    gap: 12px;
+  }
+  .panel {
+    padding: 14px 18px;
+  }
+  .daily-panel {
+    padding: 0;
+  }
+  .card {
+    padding: 14px 16px;
+  }
+  .chart-bars {
+    height: 84px;
+  }
+  .card-value {
+    margin-top: 14px;
+  }
+  .daily-panel > summary {
+    padding: 12px 18px;
+  }
+}
+@media (max-width: 900px) {
+  .subscription-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .subscription-add {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding: 14px 0 0;
+  }
+}
+@media (max-width: 1000px) {
+  .stat-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .subscription {
+    gap: 12px;
+  }
+  .quota-card .card-value {
+    font-size: 23px;
+  }
+  .card-value {
+    margin-top: 14px;
+  }
+}
+@media (max-width: 600px) {
+  .quota-limit {
+    display: block;
+    font-size: 12px;
+  }
+
+  main {
+    padding: 16px 14px;
+    gap: 12px;
+  }
+  header {
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .brand-mark {
+    display: none;
+  }
+  h1 {
+    font-size: 17px;
+  }
+  .brand p {
+    font-size: 10px;
+  }
+  .header-actions {
+    gap: 5px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .header-actions > span {
+    margin: 0 4px 0 0;
+    font-size: 11px;
+  }
+  .header-actions .btn {
+    padding: 6px 8px;
+    font-size: 11px;
+  }
+  .panel {
+    padding: 14px;
+  }
+  .daily-panel {
+    padding: 0;
+  }
+  .subscription-actions {
+    gap: 6px;
+  }
+  .subscription-actions > .btn {
+    flex: 1;
+    padding: 9px 4px;
+    font-size: 12px;
+  }
+  .step-no {
+    display: none;
+  }
+  .subscription-add .step-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .sub-link {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px;
+  }
+  .sub-label {
+    grid-column: 1 / -1;
+  }
+  .stat-cards {
+    gap: 10px;
+  }
+  .quota-card {
+    grid-column: 1 / -1;
+  }
+  
+  .expiry-card {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "title value count" "title note note";
+    align-items: center;
+    column-gap: 14px;
+    row-gap: 2px;
+  }
+  .expiry-card .card-head {
+    display: contents;
+  }
+  .expiry-card .card-head h2 {
+    grid-area: title;
+  }
+  .expiry-card .expiry-value {
+    grid-area: value;
+    margin: 0;
+  }
+  .expiry-card #expiry-countdown {
+    grid-area: count;
+    justify-self: end;
+  }
+  .expiry-card .card-foot {
+    grid-area: note;
+    margin: 0;
+  }
+  .card {
+    padding: 12px;
+  }
+  .card-head {
+    flex-wrap: wrap;
+    gap: 0;
+  }
+  .card-head h2 {
+    font-size: 11px;
+  }
+  .card-head > .muted {
+    font-size: 10px;
+  }
+  .card-value,
+  .quota-card .card-value {
+    font-size: 18px;
+    white-space: normal;
+    line-height: 1.4;
+  }
+  .card-foot {
+    font-size: 10px;
+  }
+  .chart-controls {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .chart-bars {
+    height: 90px;
+  }
+  .panel-head {
+    gap: 10px;
+  }
+  .table-wrap {
+    padding: 0 10px 12px;
+  }
+  th,
+  td {
+    padding: 10px 6px;
+  }
+  .daily-panel > summary {
+    padding: 13px 14px;
+  }
+
+  footer {
+    font-size: 10px;
+    line-height: 1.7;
+  }
+  .expiry-value {
+    overflow-wrap: anywhere;
+  }
+}
+
+
+.pwd-dialog {
+  background: #202e3f;
+  color: var(--text);
+  border: 1px solid #465970;
+  border-radius: 12px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
+  padding: 0;
+  max-width: 400px;
+  width: calc(100vw - 32px);
+  margin: auto;
+}
+.pwd-dialog::backdrop {
+  background: rgba(10, 17, 26, 0.75);
+  backdrop-filter: blur(2px);
+}
+.pwd-form {
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.dialog-head h2 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+}
+.dialog-close {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-size: 20px;
+  cursor: pointer;
+  line-height: 1;
+  padding: 4px;
+}
+.dialog-close:hover {
+  color: var(--text);
+}
+.dialog-desc {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+  margin-top: -6px;
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.form-group label {
+  font-size: 12px;
+  color: var(--muted);
+}
+.form-group input {
+  background: var(--subtle);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 9px 11px;
+  font-size: 13px;
+}
+.form-group input:focus {
+  outline: none;
+  border-color: #159f86;
+}
+.dialog-error {
+  background: #4b1b1b;
+  color: #ff9999;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+#screen { display: contents; }
+</style>
+<style id="css-admin" media="not all">
+:root {
+  color-scheme: dark;
+  font-family: Inter, "Segoe UI", "Microsoft YaHei", sans-serif;
+  background: #111519;
+  color: #e7ecef;
+  font-size: 14px;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+main {
+  max-width: 1440px;
+  margin: auto;
+  padding: 26px 32px;
+}
+header,
+.heading,
+nav,
+.buttons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+h1 {
+  font-size: 26px;
+  margin: 6px 0;
+}
+h2 {
+  font-size: 17px;
+  margin: 0;
+}
+.muted,
+footer {
+  color: #95a2ac;
+  font-size: 12px;
+}
+button,
+input,
+select {
+  font: inherit;
+}
+button {
+  border: 1px solid #36424b;
+  background: #252e35;
+  color: #e7ecef;
+  border-radius: 7px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+button:hover {
+  background: #35424b;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+.primary {
+  background: #147c83;
+  border-color: #147c83;
+}
+.summary {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin: 18px 0;
+}
+.metric,
+.panel {
+  background: #1b2228;
+  border: 1px solid #2d363e;
+  border-radius: 10px;
+  padding: 17px;
+}
+.metric strong {
+  display: block;
+  font-size: 23px;
+  margin-top: 9px;
+}
+.metric span {
+  color: #a8b5bf;
+}
+.metric small {
+  display: block;
+  margin-top: 4px;
+}
+.panel {
+  margin-bottom: 14px;
+}
+.heading {
+  margin-bottom: 12px;
+}
+.scroll {
+  overflow: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+th,
+td {
+  text-align: left;
+  padding: 13px 9px;
+  border-bottom: 1px solid #303a42;
+}
+th {
+  color: #99aab7;
+  font-size: 12px;
+  font-weight: 500;
+}
+td small {
+  display: block;
+  color: #94a2ad;
+  margin-top: 5px;
+}
+td button {
+  font-size: 12px;
+  padding: 6px 8px;
+  margin: 2px;
+}
+.ok {
+  color: #70c9b5;
+}
+.off {
+  color: #e7a77a;
+}
+summary {
+  cursor: pointer;
+  color: #b7c4ce;
+}
+details p {
+  line-height: 1.7;
+  font-size: 13px;
+}
+#notice {
+  font-size: 13px;
+  color: #a4b6c2;
+  min-height: 18px;
+}
+footer {
+  margin: 20px 0;
+}
+dialog {
+  color: inherit;
+  background: #1b2228;
+  border: 1px solid #46545e;
+  border-radius: 12px;
+  width: min(440px, 94vw);
+  padding: 25px;
+}
+dialog::backdrop {
+  background: #0009;
+}
+label {
+  display: block;
+  margin: 16px 0 7px;
+  color: #bac7d0;
+}
+input,
+select {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #43515b;
+  border-radius: 6px;
+  background: #11181e;
+  color: inherit;
+}
+.buttons {
+  justify-content: flex-end;
+  margin-top: 22px;
+}
+.buttons[hidden] {
+  display: none;
+}
+.link-button {
+  margin-top: 10px;
+  font-size: 12px;
+  padding: 6px 10px;
+}
+textarea {
+  width: 100%;
+  padding: 11px;
+  margin-top: 6px;
+  border: 1px solid #43515b;
+  border-radius: 6px;
+  background: #11181e;
+  color: inherit;
+  font: inherit;
+  line-height: 1.8;
+  resize: none;
+  white-space: pre;
+  overflow-x: auto;
+}
+#edit-error {
+  color: #f3aa93;
+  font-size: 13px;
+}
+#protocols {
+  display: flex;
+  gap: 24px;
+}
+@media (max-width: 800px) {
+  main {
+    padding: 18px 15px;
+  }
+  .summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .metric:last-child {
+    grid-column: 1/-1;
+  }
+  header {
+    align-items: flex-start;
+  }
+  nav {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  nav button {
+    font-size: 12px;
+    padding: 7px;
+  }
+  .heading {
+    display: block;
+  }
+  .heading span {
+    display: block;
+    margin-top: 8px;
+  }
+}
+
+.filters {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.filters label {
+  font-size: 12px;
+}
+.filters select {
+  display: block;
+  padding: 10px;
+  background: #11181e;
+  color: inherit;
+  border: 1px solid #43515b;
+  border-radius: 6px;
+  margin-top: 7px;
+}
+.filters input {
+  margin-top: 7px;
+}
+
+.account-name {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  font-weight: 600;
+  text-decoration: underline dotted;
+  text-underline-offset: 4px;
+}
+.account-note {
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.usage-note { margin: 0 2px 4px; line-height: 1.6; }
+
+#screen { display: contents; }
 </style>
 </head>
 <body>
-<header><div class="bar"><div class="brand"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i></span>节点工作台</div><span class="local">当前仅在浏览器中处理</span></div></header>
+<div id="screen"></div>
+<noscript>请启用 JavaScript 以查看公开演示面板。</noscript>
+<template id="view-login" data-title="登录 · 个人 VPS">
+<button
+      class="theme-toggle"
+      id="theme"
+      type="button"
+      aria-label="切换明暗主题"
+      title="切换明暗主题"
+    >
+      <svg viewBox="0 0 20 20" aria-hidden="true">
+        <circle cx="10" cy="10" r="6.5" />
+        <path d="M10 3.5a6.5 6.5 0 0 1 0 13z" />
+      </svg>
+    </button>
+    <main class="login-panel" aria-labelledby="login-title">
+      <header>
+        <h1 id="login-title">个人 VPS</h1>
+        <p class="intro">选择演示账号，查看订阅、额度与剩余流量。</p>
+      </header>
+      <form id="login-form">
+        <div class="field">
+          <label for="username">账号</label>
+          <select id="username" aria-label="演示账号"><option value="dashboard">成员演示</option><option value="admin">管理员演示</option></select>
+        </div>
+        <div class="field">
+          <label for="password">密码</label>
+          <div class="password-wrap">
+            <input id="password" type="password" readonly autocomplete="off" placeholder="演示模式，无需填写" />
+            <button id="show-password" type="button" aria-label="显示密码">
+              显示
+            </button>
+          </div>
+        </div>
+        <p class="form-error" id="error" role="alert" hidden></p>
+        <button class="submit" type="submit" id="submit">
+          进入成员演示
+        </button>
+      </form>
+      <p class="support">公开演示 · 所有账号和用量均为虚构示例</p>
+    </main>
+</template>
+<template id="view-dashboard" data-title="个人 VPS">
 <main>
-<h1>连接已有的 Xray 节点</h1>
-<p class="intro">填写 VPS 上已有的 VLESS + REALITY（Vision）参数，生成客户端可以导入的链接。</p>
-<div class="columns">
-<section class="card" aria-labelledby="settings"><div class="card-title"><h2 id="settings">节点参数</h2><button type="button" class="link-button" id="toggle-import" aria-expanded="false" aria-controls="importer">已有节点链接？</button></div>
-<div class="importer" id="importer" hidden><label for="uri-in">粘贴已有的 VLESS 链接</label><textarea class="mono" id="uri-in" rows="3" autocomplete="off" spellcheck="false" placeholder="vless://…"></textarea><button type="button" class="btn" id="import">从链接填写</button><p role="status" id="import-status" class="notice"></p></div>
-<form id="params" autocomplete="off">
-<div class="grid">
-<div><label for="host">VPS 地址</label><input required id="host" placeholder="公网 IP 或域名" spellcheck="false" autocapitalize="none"></div>
-<div><label for="port">端口</label><input required id="port" value="443" inputmode="numeric" pattern="[0-9]+"></div>
-<div class="full"><label for="uuid">VLESS 用户 ID（UUID）</label><input required class="mono" id="uuid" placeholder="对应服务端 clients 中的 id" spellcheck="false" autocapitalize="none"></div>
-<div class="full"><label for="key">REALITY 客户端公钥</label><input required class="mono" id="key" placeholder="Password (PublicKey)" spellcheck="false" autocapitalize="none"><p class="hint">填写提供给客户端的 43 位公钥。服务端的 PrivateKey 应留在 VPS 上。</p></div>
-<div class="full pair"><div><label for="sni">服务名称（SNI）</label><input required id="sni" placeholder="serverNames 中的域名" spellcheck="false" autocapitalize="none"></div><div><label for="sid">Short ID</label><input class="mono" id="sid" placeholder="对应 shortIds 中的值" maxlength="16" spellcheck="false" autocapitalize="none"></div></div>
-</div>
-<details class="more"><summary>节点名称与指纹</summary><div class="pair"><div><label for="name">节点名称</label><input id="name" value="我的节点" maxlength="80"></div><div><label for="fp">客户端指纹</label><select id="fp"><option>chrome</option><option>firefox</option><option>safari</option><option>edge</option><option>ios</option><option>android</option><option>randomized</option><option>random</option></select></div></div></details>
-<div class="actions"><button class="btn primary" type="submit">生成客户端配置</button><button class="link-button" id="clear" type="button">清空</button></div><p role="status" id="form-status" class="notice"></p>
-</form>
-</section>
-<section class="card result" id="result" aria-labelledby="result-title"><h2 id="result-title">客户端配置</h2><p class="sub">为使用 Xray 内核的客户端生成。</p>
-<div id="empty" class="empty"><span class="empty-mark" aria-hidden="true">↓</span>填写参数后，节点链接和下载按钮会显示在这里。</div>
-<div id="ready" hidden><div class="actions"><button class="btn primary" type="button" id="copy">复制节点链接</button><button class="btn" type="button" id="download">下载 Xray JSON</button></div>
-<details class="more" id="reveal"><summary>查看节点链接</summary><label for="uri-out">VLESS 分享链接</label><textarea readonly id="uri-out" class="mono" rows="4" spellcheck="false"></textarea></details>
-<p class="notice" id="result-status" role="status"></p></div>
-<div class="guide"><p><strong>如何使用</strong></p><p>复制节点链接，在 v2rayN 等 Xray 客户端中从剪贴板导入并选中节点。下载的 JSON 可供本机 Xray 使用，SOCKS 端口为 <code>127.0.0.1:10808</code>。</p><p>节点链接和下载文件都含有连接凭据，请仅保存到可信设备。</p></div>
-</section>
-</div><noscript><p class="notice error">请启用 JavaScript 后在浏览器内生成配置。</p></noscript>
-</main>
+      <header>
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">V.</span>
+          <div>
+            <h1>个人 VPS</h1>
+            <p id="status-text" role="status">公开演示 · 虚构成员与用量</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <span id="current-user" class="muted">—</span
+          ><button class="btn secondary" id="change-pwd-btn" type="button">
+            修改密码</button
+          ><button class="btn secondary" id="refresh-btn" type="button">
+            刷新</button
+          ><button class="btn quiet" id="logout-btn" type="button">退出</button>
+        </div>
+      </header>
+      <p id="notice" class="notice" role="status" hidden></p>
+      <section class="panel subscription" aria-labelledby="subscription-title">
+        <div class="subscription-intro">
+          <h2 id="subscription-title">配置与订阅</h2>
+        </div>
+        <div class="subscription-body">
+          <div class="subscription-step">
+            <p class="step-title"><span class="step-no" aria-hidden="true">1</span>选择客户端</p>
+            <div class="client-cards" id="client-options" role="group" aria-label="选择你使用的客户端"></div>
+            <p class="client-platform" id="client-platform"></p>
+          </div>
+          <div class="subscription-step subscription-add">
+            <p class="step-title"><span class="step-no" aria-hidden="true">2</span><span id="step2-title">添加订阅</span></p>
+            <div class="subscription-actions">
+              <a class="btn primary" id="import-btn" href="#" aria-disabled="true" hidden>一键导入</a>
+              <button class="btn secondary" id="copy-btn" type="button" disabled>复制订阅</button>
+              <a
+                class="btn secondary"
+                id="download-yaml-btn"
+                href="#"
+                download="config.yaml"
+                aria-disabled="true"
+                >下载 YAML</a
+              >
+              <p class="sub-warning">请勿转发专属链接。</p>
+            </div>
+            <div class="sub-link">
+              <label class="sub-label" for="sub-url-input">专属订阅链接</label>
+              <input
+                id="sub-url-input"
+                type="password"
+                readonly
+                value=""
+                autocomplete="off"
+                aria-label="专属订阅链接"
+              /><button id="reveal-btn" class="btn quiet" type="button">
+                显示
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="stat-cards" aria-label="个人用量概览">
+        <article class="card quota-card">
+          <div class="card-head">
+            <h2>本期已用</h2>
+            <span id="quota-percent" class="muted">—</span>
+          </div>
+          <div class="card-value" id="card-quota-val">—</div>
+          <div
+            class="meter"
+            role="progressbar"
+            aria-label="本期额度使用比例"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+            id="quota-meter"
+          >
+            <div id="card-quota-bar"></div>
+          </div>
+          <p class="card-foot">剩余 <strong id="card-quota-rem">—</strong></p>
+          <p class="card-foot" id="next-reset">每月重置，下次 —</p>
+        </article>
+        <article class="card">
+          <div class="card-head">
+            <h2>今日（0 点起）</h2>
+          </div>
+          <div class="card-value" id="card-today-val">—</div>
+          <p class="card-foot">实际 <strong id="card-today-actual">—</strong></p>
+        </article>
+        <article class="card">
+          <div class="card-head">
+            <h2>昨日</h2>
+          </div>
+          <div class="card-value" id="card-yesterday-val">—</div>
+          <p class="card-foot">实际 <strong id="card-yesterday-actual">—</strong></p>
+        </article>
+        <article class="card expiry-card">
+          <div class="card-head">
+            <h2>有效期</h2>
+            <span class="muted" id="expiry-countdown">—</span>
+          </div>
+          <div class="card-value expiry-value" id="card-expiry-val">—</div>
+          <p class="card-foot" id="expiry-note"></p>
+        </article>
+      </section>
+      <p class="usage-note" id="usage-note" hidden></p>
+      <section class="panel trend" aria-labelledby="chart-title">
+        <div class="panel-head">
+          <div>
+            <h2 id="chart-title">每日用量</h2>
+            <p class="muted" id="chart-range-text">仅展示已采集的日期</p>
+          </div>
+          <div class="chart-controls">
+            <span id="chart-peak-text" class="muted"></span>
+            <div class="segmented" aria-label="趋势时间范围">
+              <button type="button" data-range="7" aria-pressed="true">
+                近 7 天</button
+              ><button type="button" data-range="30" aria-pressed="false">
+                近 30 天
+              </button>
+            </div>
+          </div>
+        </div>
+        <div
+          id="chart-bars"
+          class="chart-bars"
+          role="group"
+          aria-label="每日用量柱状图"
+        ></div>
+        <div class="chart-axis">
+          <span id="chart-start-date">—</span><span id="chart-end-date">—</span>
+        </div>
+      </section>
+      <details class="panel daily-panel">
+        <summary>每日明细 <span class="muted">最近 30 天</span></summary>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">日期</th>
+                <th scope="col">上传</th>
+                <th scope="col">下载</th>
+                <th scope="col">实际用量</th>
+                <th scope="col">额度用量</th>
+              </tr>
+            </thead>
+            <tbody id="daily-tbody"></tbody>
+          </table>
+        </div>
+      </details>
+      <footer>公开演示 · 订阅与用量均为示例</footer>
+    </main>
+    <div id="toast" role="status" hidden></div>
+    <div id="chart-tooltip" role="tooltip" hidden></div>
+    <dialog id="pwd-dialog" class="pwd-dialog">
+      <form method="dialog" id="pwd-form" class="pwd-form">
+        <div class="dialog-head">
+          <h2>修改登录密码</h2>
+          <button
+            type="button"
+            class="dialog-close"
+            id="pwd-close-btn"
+            aria-label="关闭"
+          >
+            &times;
+          </button>
+        </div>
+        <p class="dialog-desc">
+          此窗口用于预览改密流程，演示不会保存密码。
+        </p>
+        <div class="form-group">
+          <label for="pwd-old">原密码</label>
+          <input id="pwd-old" type="password" readonly autocomplete="off" placeholder="演示专用，无需填写" />
+        </div>
+        <div class="form-group">
+          <label for="pwd-new">新密码</label>
+          <input id="pwd-new" type="password" readonly autocomplete="off" placeholder="演示专用，无需填写" />
+        </div>
+        <div class="form-group">
+          <label for="pwd-confirm">确认新密码</label>
+          <input id="pwd-confirm" type="password" readonly autocomplete="off" placeholder="演示专用，无需填写" />
+        </div>
+        <div id="pwd-error" class="dialog-error" hidden></div>
+        <div class="dialog-actions">
+          <button type="button" class="btn quiet" id="pwd-cancel-btn">
+            取消
+          </button>
+          <button type="submit" class="btn primary" id="pwd-submit-btn">
+            确认修改
+          </button>
+        </div>
+      </form>
+    </dialog>
+</template>
+<template id="view-admin" data-title="管理 · 个人 VPS">
+<main>
+      <header>
+        <div>
+          <span class="muted">个人 VPS</span>
+          <h1>账户管理</h1>
+        </div>
+        <nav>
+          <button id="create-member">新增成员</button>
+          <button id="refresh">刷新</button
+          ><button id="self-password">修改密码</button
+          ><button id="logout">退出</button>
+        </nav>
+      </header>
+      <p id="notice" role="status">公开演示 · 虚构成员与管理记录</p>
+      <section id="summary" class="summary"></section>
+      <p class="muted usage-note" id="usage-note" hidden></p>
+      <section class="panel">
+        <div class="heading">
+          <h2>成员</h2>
+          <span class="muted"
+            >代理与网页登录独立管理</span
+          >
+        </div>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>账号</th>
+                <th>代理 / 网页</th>
+                <th>本期 / 额度</th>
+                <th>今日 / 昨日（用量）</th>
+                <th>截止日期</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="members"></tbody>
+          </table>
+        </div>
+      </section>
+      <details class="panel">
+        <summary>统计口径与协议计数</summary>
+        <p>
+          按协议展示虚构的日用量与本期汇总。可在下方按成员、协议或日期筛选示例记录。
+        </p>
+        <div id="protocols"></div>
+        <p id="sample" class="muted"></p>
+      </details>
+      <details class="panel">
+        <summary>最近 30 天历史记录</summary>
+        <div class="filters">
+          <label
+            >成员<select id="history-user">
+              <option value="">全部成员</option>
+            </select></label
+          ><label
+            >协议<select id="history-protocol">
+              <option value="">全部协议</option>
+              <option value="xray">Xray</option>
+              <option value="hy2">HY2</option>
+            </select></label
+          ><label>开始<input type="date" id="history-start" /></label
+          ><label>结束<input type="date" id="history-end" /></label>
+        </div>
+        <p id="history-total"></p>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>日期</th>
+                <th>账号</th>
+                <th>协议</th>
+                <th>上传</th>
+                <th>下载</th>
+                <th>实际用量</th>
+                <th>额度用量</th>
+              </tr>
+            </thead>
+            <tbody id="history"></tbody>
+          </table>
+        </div>
+      </details>
+      <details class="panel">
+        <summary>管理记录</summary>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>时间</th>
+                <th>操作者</th>
+                <th>成员</th>
+                <th>操作</th>
+                <th>结果</th>
+              </tr>
+            </thead>
+            <tbody id="logs"></tbody>
+          </table>
+        </div>
+      </details>
+      <footer>公开演示 · 成员操作仅影响示例数据</footer>
+    </main>
+    <dialog id="editor">
+      <form id="edit-form">
+        <h2 id="edit-title"></h2>
+        <p id="edit-description" class="muted"></p>
+        <div id="fields"></div>
+        <p id="edit-error" role="alert"></p>
+        <div class="buttons" id="form-buttons">
+          <button type="button" id="cancel">取消</button
+          ><button type="submit" class="primary" id="submit">确认</button>
+        </div>
+        <div class="buttons" id="result-buttons" hidden>
+          <button type="button" id="result-done">完成</button
+          ><button type="button" class="primary" id="result-copy">复制消息</button>
+        </div>
+      </form>
+    </dialog>
+</template>
 <script>
-"use strict";
-const el = id => document.getElementById(id);
-const fieldIds = ["host","port","uuid","key","sni","sid","name","fp"];
-const fingerprints = new Set(["chrome","firefox","safari","edge","ios","android","randomized","random"]);
-let built = null;
+(() => {
+  "use strict";
 
-function hostname(raw, allowIp) {
-  const value = raw.toLowerCase();
-  if (allowIp && value.includes(":")) {
-    const inner = value.startsWith("[") && value.endsWith("]") ? value.slice(1,-1) : value;
-    if (/^[a-f\d:.]+$/.test(inner)) {
-      try { return new URL("http://[" + inner + "]").hostname.slice(1,-1); } catch {}
+  const get = id => document.getElementById(id);
+  const text = (id, value) => { get(id).textContent = value; };
+  const listen = (id, event, fn) => get(id).addEventListener(event, fn);
+  const create = (tag, content, className) => {
+    const node = document.createElement(tag);
+    if (content !== undefined) node.textContent = content;
+    if (className) node.className = className;
+    return node;
+  };
+  const button = (label, fn, className) => {
+    const b = create("button", label, className);
+    b.type = "button";
+    b.addEventListener("click", fn);
+    return b;
+  };
+  const row = values => {
+    const tr = create("tr");
+    for (const value of values) {
+      const cell = create("td");
+      if (value instanceof Node) cell.append(value);
+      else cell.textContent = value;
+      tr.append(cell);
     }
-    throw Error("VPS IPv6 地址格式有误。");
+    return tr;
+  };
+  const date = offset => {
+    const day = new Date();
+    day.setDate(day.getDate() + offset);
+    return dateKey(day);
+  };
+  function dateKey(day) {
+    return [day.getFullYear(), String(day.getMonth()+1).padStart(2,"0"), String(day.getDate()).padStart(2,"0")].join("-");
   }
-  if (value.length > 253 || !value.split(".").every(p => /^[a-z\d](?:[a-z\d-]{0,61}[a-z\d])?$/.test(p)))
-    throw Error(allowIp ? "请填写有效的 VPS IP 地址或域名。" : "SNI 应为服务端允许的域名。");
-  if (/^[.\d]+$/.test(value) && !(allowIp && value.split(".").length === 4 && value.split(".").every(n => /^(0|[1-9]\d{0,2})$/.test(n) && Number(n) <= 255)))
-    throw Error(allowIp ? "VPS IPv4 地址格式有误。" : "SNI 应为服务端允许的域名。");
-  return value;
-}
-function validate(values) {
-  const v = Object.fromEntries(fieldIds.map(id => [id,String(values[id] ?? "").trim()]));
-  v.host = hostname(v.host,true);
-  v.sni = hostname(v.sni,false);
-  if (!/^\d{1,5}$/.test(v.port) || +v.port < 1 || +v.port > 65535) throw Error("端口应为 1 至 65535 的整数。");
-  if (!/^[a-f\d]{8}(?:-[a-f\d]{4}){3}-[a-f\d]{12}$/i.test(v.uuid)) throw Error("请输入完整的 VLESS UUID。");
-  if (!/^[\w-]{43}$/.test(v.key)) throw Error("客户端公钥应为 43 个 Base64URL 字符。");
-  if (!/^(?:[a-f\d]{2}){0,8}$/i.test(v.sid)) throw Error("Short ID 应为偶数位十六进制字符，最多 16 位。");
-  if (!fingerprints.has(v.fp)) throw Error("客户端指纹不受支持。");
-  if (v.name.length > 80 || /[\x00-\x1f\x7f]/.test(v.name)) throw Error("请填写 80 个字符以内的节点名称。");
-  v.name ||= "我的节点";
-  return {...v,port:Number(v.port)};
-}
-function generate(v) {
-  const host = v.host.includes(":") ? "[" + v.host + "]" : v.host;
-  const flow = "xtls-rprx-vision";
-  const query = new URLSearchParams({encryption:"none",security:"reality",type:"tcp",flow,sni:v.sni,fp:v.fp,pbk:v.key,sid:v.sid});
-  const uri = "vless://" + v.uuid + "@" + host + ":" + v.port + "?" + query + "#" + encodeURIComponent(v.name);
-  const config = {log:{loglevel:"warning"},inbounds:[{listen:"127.0.0.1",port:10808,protocol:"socks",settings:{udp:true}}],outbounds:[{protocol:"vless",settings:{vnext:[{address:v.host,port:v.port,users:[{id:v.uuid,encryption:"none",flow}]}]},streamSettings:{network:"raw",security:"reality",realitySettings:{serverName:v.sni,fingerprint:v.fp,password:v.key,shortId:v.sid}}}]};
-  return {uri,config};
-}
-function parseLink(text) {
-  let url;
-  try { url = new URL(text.trim()); } catch { throw Error("请粘贴完整的 vless:// 链接。"); }
-  const q = url.searchParams;
-  if (url.protocol !== "vless:" || url.password || (url.pathname && url.pathname !== "/") || q.get("security") !== "reality" || q.get("flow") !== "xtls-rprx-vision" || !["tcp","raw"].includes(q.get("type") || "tcp") || !["none",null].includes(q.get("encryption")) || !["none",null].includes(q.get("headerType")))
-    throw Error("这里只支持 TCP/RAW 传输的 VLESS + REALITY（Vision）节点。");
-  const accepted = new Set(["type","security","flow","encryption","headerType","fp","pbk","sid","sni"]);
-  for (const key of q.keys()) {
-    if (!accepted.has(key) || q.getAll(key).length !== 1) throw Error("链接含有此表单不支持或重复的参数，请在原客户端中导入。");
+  const unit = mb => mb >= 1024 ? (mb / 1024).toFixed(2) + " GiB" : mb.toFixed(0) + " MiB";
+  const members = [
+    {id: 1, label: "演示成员 A", limit: 50, proxy: true, web: true, expires: date(32)},
+    {id: 2, label: "演示成员 B", limit: 30, proxy: true, web: true, expires: date(18)}
+  ];
+  const logs = [{when: date(0), who: "演示管理员", member: "演示成员 A", action: "初始化示例", status: "完成"}];
+  const demoSub = "DEMO-SUBSCRIPTION / 仅供界面演示";
+  let theme = document.documentElement.dataset.theme || "auto";
+  let sequence = 3;
+
+  function historyFor(m) {
+    if (m.id > 2) return [];
+    return Array.from({length: 30}, (_, i) => {
+      const up = (i * 37 + m.id * 19) % 137 + 9;
+      const down = (i * i * 11 + m.id * 59) % 489 + 37;
+      return {date: date(i - 29), label: m.label, protocol: i % 4 === 0 ? "HY2" : "Xray", up, down, total: up + down};
+    });
   }
-  let name;
-  try { name = decodeURIComponent(url.hash.slice(1)); } catch { throw Error("链接中的节点名称编码有误。"); }
-  return validate({host:url.hostname,port:url.port || "443",uuid:url.username,sni:q.get("sni"),key:q.get("pbk"),sid:q.get("sid"),fp:q.get("fp") || "chrome",name});
-}
-function message(id, text, error=false) {
-  el(id).textContent = text;
-  el(id).classList.toggle("error",error);
-}
-function clearOutput() {
-  built = null;
-  el("empty").hidden = false;
-  el("ready").hidden = true;
-  el("reveal").open = false;
-  el("uri-out").value = "";
-  message("form-status","");
-  message("result-status","");
-}
-function display(v) {
-  built = generate(v);
-  el("uri-out").value = built.uri;
-  el("empty").hidden = true;
-  el("ready").hidden = false;
-  message("form-status","已生成，可复制节点链接或下载 JSON。");
-  message("result-status","");
-}
-el("params").addEventListener("submit",event => {
-  event.preventDefault();
-  clearOutput();
-  try {
-    display(validate(Object.fromEntries(fieldIds.map(id => [id,el(id).value]))));
-    el("copy").focus();
-  } catch (error) { message("form-status",error.message,true); }
-});
-el("params").addEventListener("input",clearOutput);
-el("toggle-import").addEventListener("click",() => {
-  el("importer").hidden = !el("importer").hidden;
-  el("toggle-import").setAttribute("aria-expanded",String(!el("importer").hidden));
-  if (!el("importer").hidden) el("uri-in").focus();
-});
-el("import").addEventListener("click",() => {
-  try {
-    const v = parseLink(el("uri-in").value);
-    clearOutput();
-    fieldIds.forEach(id => { el(id).value = v[id]; });
-    el("uri-in").value = "";
-    message("import-status","已填入参数。");
-    display(v);
-    el("copy").focus();
-  } catch (error) { message("import-status",error.message,true); }
-});
-el("copy").addEventListener("click",async () => {
-  if (!built) return;
-  try { await navigator.clipboard.writeText(built.uri); message("result-status","已复制，可在客户端从剪贴板导入。"); }
-  catch { el("reveal").open = true; el("uri-out").focus(); el("uri-out").select(); message("result-status","请手动复制已选中的链接。"); }
-});
-el("download").addEventListener("click",() => {
-  if (!built) return;
-  const objectURL = URL.createObjectURL(new Blob([JSON.stringify(built.config,null,2)+"\n"],{type:"application/json"}));
-  const link=document.createElement("a"); link.href=objectURL; link.download="xray-client.json";
-  document.body.append(link); link.click(); link.remove();
-  setTimeout(() => URL.revokeObjectURL(objectURL),1000);
-});
-function resetPage() {
-  el("params").reset(); el("uri-in").value=""; el("importer").hidden=true;
-  el("toggle-import").setAttribute("aria-expanded","false"); message("import-status",""); clearOutput();
-}
-el("clear").addEventListener("click",() => { resetPage(); el("host").focus(); });
-window.addEventListener("pagehide",resetPage);
+  const total = entries => entries.reduce((sum, v) => sum + v.total, 0);
+  const monthEntries = entries => entries.filter(v => v.date.slice(0,7) === date(0).slice(0,7));
+  function announce(message) {
+    const node = get("toast") || get("notice");
+    node.hidden = false;
+    node.textContent = message;
+    if (node.id === "toast") {
+      clearTimeout(node.hideTimer);
+      node.hideTimer = setTimeout(() => { node.hidden = true; }, 3200);
+    }
+  }
+  function login() {
+    const picker = get("username");
+    const update = () => text("submit", picker.value === "admin" ? "进入管理演示" : "进入成员演示");
+    picker.addEventListener("change", update);
+    update();
+    if (theme === "auto") document.documentElement.removeAttribute("data-theme");
+    else document.documentElement.dataset.theme = theme;
+    const setThemeLabel = () => {
+      const dark = theme === "dark" || (theme === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      get("theme").setAttribute("aria-label", dark ? "切换到浅色主题" : "切换到深色主题");
+      return dark;
+    };
+    setThemeLabel();
+    listen("theme","click",() => {
+      theme = setThemeLabel() ? "light" : "dark";
+      document.documentElement.dataset.theme = theme;
+      setThemeLabel();
+    });
+    listen("show-password", "click", () => {
+      const pw = get("password");
+      const show = pw.type === "password";
+      pw.type = show ? "text" : "password";
+      get("show-password").setAttribute("aria-pressed", String(show));
+      get("show-password").setAttribute("aria-label", show ? "隐藏示例密码" : "显示示例密码");
+    });
+    listen("login-form","submit", e => {
+      e.preventDefault();
+      window.demoNavigate(picker.value === "admin" ? "admin" : "dashboard");
+    });
+  }
+
+  function dashboard() {
+    const m = members[0];
+    const entries = historyFor(m);
+    const days = range => entries.slice(-range);
+    function stats() {
+      const used = total(monthEntries(entries));
+      const percent = Math.min(100, Math.round(used * 100 / (m.limit * 1024)));
+      text("status-text","演示数据 · 当前页面内模拟");
+      text("current-user",m.label);
+      text("card-quota-val",unit(used));
+      get("card-quota-val").append(create("small", " / " + m.limit + " GiB", "quota-limit"));
+      text("quota-percent",percent + "%");
+      get("card-quota-bar").style.width = percent + "%";
+      get("quota-meter").setAttribute("aria-valuenow",String(percent));
+      text("card-quota-rem",unit(Math.max(0, m.limit * 1024 - used)));
+      const next = new Date();
+      next.setDate(1);
+      next.setMonth(next.getMonth()+1);
+      text("next-reset","每月重置，下次 " + dateKey(next));
+      text("card-today-val",unit(entries[29].total));
+      text("card-today-actual",unit(entries[29].total));
+      text("card-yesterday-val",unit(entries[28].total));
+      text("card-yesterday-actual",unit(entries[28].total));
+      text("card-expiry-val",m.expires);
+      const remaining = Math.round((Date.parse(m.expires) - Date.parse(date(0))) / 86400000);
+      text("expiry-countdown",remaining >= 0 ? "剩余 " + remaining + " 天" : "已到期");
+      text("expiry-note","示例账号截止日期");
+      text("usage-note","图表根据示例数值生成。所有单位均按 1024 进位。");
+    }
+    function chart(range) {
+      const series = days(range);
+      const peak = Math.max(...series.map(v => v.total));
+      const bars = get("chart-bars");
+      bars.replaceChildren();
+      bars.style.gridTemplateColumns = "repeat(" + range + ",minmax(0,1fr))";
+      text("chart-range-text","最近 " + range + " 天 · 示例用量");
+      text("chart-peak-text","峰值 " + unit(peak));
+      text("chart-start-date",series[0].date);
+      text("chart-end-date",series[series.length-1].date);
+      const tooltip = get("chart-tooltip");
+      tooltip.hidden = true;
+      series.forEach(v => {
+        const title = v.date + " · " + unit(v.total);
+        const b = create("button", undefined, "bar-col");
+        b.type = "button";
+        b.setAttribute("aria-label", title);
+        b.title = title;
+        const fill = create("span", undefined, "bar-body");
+        fill.style.height = Math.max(2, Math.round(v.total * 100 / peak)) + "%";
+        b.append(fill);
+        const describe = () => {
+          const box = b.getBoundingClientRect();
+          tooltip.textContent = title;
+          tooltip.hidden = false;
+          tooltip.style.left = Math.max(4, Math.min(innerWidth - tooltip.offsetWidth - 4, box.left)) + "px";
+          tooltip.style.top = Math.max(4, box.top - tooltip.offsetHeight - 4) + "px";
+        };
+        b.addEventListener("focus",describe);
+        b.addEventListener("mouseenter",describe);
+        b.addEventListener("blur",() => { tooltip.hidden = true; });
+        b.addEventListener("mouseleave",() => { tooltip.hidden = true; });
+        b.addEventListener("click",describe);
+        bars.append(b);
+      });
+      for (const b of document.querySelectorAll("button[data-range]")) {
+        const selected = Number(b.dataset.range) === range;
+        b.setAttribute("aria-pressed",String(selected));
+        b.classList.toggle("active",selected);
+      }
+    }
+    stats();
+    chart(7);
+    document.querySelectorAll("button[data-range]").forEach(b => {
+      b.addEventListener("click",() => chart(Number(b.dataset.range)));
+    });
+    get("daily-tbody").replaceChildren(...[...entries].reverse().map(v => row([v.date,unit(v.up),unit(v.down),unit(v.total),unit(v.total)])));
+    const clients = [
+      ["Clash Verge Rev","Windows、macOS、Linux"],["FlClash","Windows、macOS、Linux、Android"]
+    ];
+    const cards = get("client-options");
+    clients.forEach(([label, platforms], i) => {
+      const b = button("",() => {
+        for (const other of cards.children) other.setAttribute("aria-pressed",String(other === b));
+        text("client-platform",label + " · " + platforms);
+        text("step2-title","添加订阅");
+      },"client-card");
+      b.append(create("span",label,"client-name"));
+      cards.append(b);
+      if (i === 0) b.click();
+    });
+    for (const id of ["import-btn", "download-yaml-btn"]) {
+      get(id).hidden = false;
+      get(id).removeAttribute("aria-disabled");
+      get(id).setAttribute("href", "#");
+    }
+    get("copy-btn").disabled = false;
+    get("usage-note").hidden = false;
+    get("sub-url-input").value = demoSub;
+    get("sub-url-input").readOnly = true;
+    listen("reveal-btn","click",() => {
+      const input = get("sub-url-input");
+      const show = input.type === "password";
+      input.type = show ? "text" : "password";
+      text("reveal-btn",show ? "隐藏" : "显示");
+    });
+    listen("copy-btn","click",async () => {
+      try { await navigator.clipboard.writeText(demoSub); announce("已复制演示订阅文本。"); }
+      catch { const input = get("sub-url-input"); input.type = "text"; input.select(); text("reveal-btn","隐藏"); announce("请手动复制选中的演示文本。"); }
+    });
+    listen("import-btn","click",e => { e.preventDefault(); announce("演示模式仅展示导入流程，未配置可连接的节点。"); });
+    listen("download-yaml-btn","click", e => {
+      e.preventDefault();
+      const file = new Blob(["# 个人 VPS 界面演示\n# 示例文件中没有服务器、密钥或订阅信息。\nproxies: []\n"],{type:"text/yaml;charset=utf-8"});
+      const url = URL.createObjectURL(file);
+      const a = create("a");
+      a.href = url; a.download = "demo-profile.yaml"; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      announce("已生成演示 YAML。");
+    });
+    listen("refresh-btn","click",() => { stats(); announce("示例用量已刷新。"); });
+    listen("logout-btn","click",() => window.demoNavigate("login"));
+    const dialog = get("pwd-dialog");
+    listen("change-pwd-btn","click",() => {
+      ["pwd-old","pwd-new","pwd-confirm"].forEach(id => { get(id).readOnly = true; get(id).value = "DEMO"; });
+      dialog.showModal();
+    });
+    ["pwd-close-btn","pwd-cancel-btn"].forEach(id => listen(id,"click",() => dialog.close()));
+    listen("pwd-form","submit",e => { e.preventDefault(); dialog.close(); announce("已演示改密流程，示例账号保持可用。"); });
+  }
+
+  function admin() {
+    const modal = get("editor");
+    const form = get("edit-form");
+    get("history-start").value = date(-29);
+    get("history-end").value = date(0);
+    let confirmAction = null;
+    function input(label, type, value, settings = {}) {
+      const wrap = create("label", label);
+      const field = create("input");
+      field.type = type;
+      field.value = value;
+      Object.assign(field, settings);
+      wrap.append(field); get("fields").append(wrap);
+      return field;
+    }
+    function edit(title, description, build) {
+      text("edit-title",title);
+      text("edit-description",description);
+      text("edit-error","");
+      get("fields").replaceChildren();
+      get("form-buttons").hidden = false;
+      get("result-buttons").hidden = true;
+      confirmAction = build();
+      modal.showModal();
+    }
+    function log(m,action) {
+      logs.unshift({when:new Date().toLocaleString("zh-CN",{hour12:false}),who:"演示管理员",member:m.label,action,status:"完成"});
+      refresh();
+      announce(action + " · 示例已更新");
+    }
+    function configure(m,adding) {
+      edit(adding ? "新增成员" : "编辑成员","所有变更仅保存在当前页面。示例成员名称自动生成。",() => {
+        input("账号","text",m.label,{readOnly:true});
+        const quota = input("每月额度（GiB）","number",m.limit,{min:1,max:10000,step:1,required:true});
+        const expiry = input("截止日期","date",m.expires,{required:true});
+        return () => {
+          if (!quota.checkValidity() || !expiry.checkValidity()) { form.reportValidity(); return false; }
+          m.limit = Number(quota.value); m.expires = expiry.value;
+          if (adding) { members.push(m); sequence += 1; }
+          log(m,adding ? "新增成员" : "更新成员"); return true;
+        };
+      });
+    }
+    function flip(m,key) {
+      m[key] = !m[key];
+      log(m,(m[key] ? "启用" : "停用") + (key === "proxy" ? "示例代理" : "示例网页"));
+    }
+    function renderHistory() {
+      const from = get("history-start").value, to = get("history-end").value;
+      const id = get("history-user").value;
+      const p = get("history-protocol");
+      const protocol = p.selectedIndex > 0 ? p.options[p.selectedIndex].textContent.trim().toLowerCase() : "";
+      const points = members.filter(m => !id || m.id === Number(id)).flatMap(historyFor).filter(v =>
+        (!from || v.date >= from) && (!to || v.date <= to) && (!protocol || protocol === v.protocol.toLowerCase())
+      ).sort((a,b) => b.date.localeCompare(a.date));
+      text("history-total", from && to && from > to ? "开始日期应早于结束日期。" : "共 " + points.length + " 条 · 合计 " + unit(total(points)));
+      const rows = points.map(v => row([v.date,v.label,v.protocol,unit(v.up),unit(v.down),unit(v.total),unit(v.total)]));
+      if (!rows.length) {
+        const tr = row(["此筛选条件下没有示例记录。"]);
+        tr.firstElementChild.colSpan = 7; rows.push(tr);
+      }
+      get("history").replaceChildren(...rows);
+    }
+    function refresh() {
+      const all = members.flatMap(historyFor);
+      const metrics = [["成员",members.length],["代理启用",members.filter(v=>v.proxy).length],["网页启用",members.filter(v=>v.web).length],["本期用量",unit(total(monthEntries(all)))],["今日用量",unit(total(all.filter(v=>v.date===date(0))))]];
+      get("summary").replaceChildren(...metrics.map(([k,v]) => {
+        const area = create("div",undefined,"metric"); area.append(create("small",k),create("strong",String(v))); return area;
+      }));
+      const currentFilter = get("history-user").value;
+      get("history-user").replaceChildren(new Option("全部成员",""),...members.map(m => new Option(m.label,String(m.id))));
+      get("history-user").value = currentFilter || "";
+      const rows = members.map(m => {
+        const entries = historyFor(m), actions = create("div",undefined,"buttons");
+        actions.append(button("编辑",()=>configure(m,false),"link-button"),
+          button(m.proxy ? "停代理":"启代理",()=>flip(m,"proxy"),"link-button"),
+          button(m.web ? "停网页":"启网页",()=>flip(m,"web"),"link-button"));
+        return row([m.label, (m.proxy ? "启用" : "停用") + " / " + (m.web ? "启用" : "停用"),
+          unit(total(monthEntries(entries))) + " / " + m.limit + " GiB",
+          unit(total(entries.filter(v=>v.date===date(0)))) + " / " + unit(total(entries.filter(v=>v.date===date(-1)))),
+          m.expires,actions]);
+      });
+      get("members").replaceChildren(...rows);
+      get("logs").replaceChildren(...logs.map(v => row([v.when,v.who,v.member,v.action,v.status])));
+      text("protocols",["Xray","HY2"].map(p=>p+" · "+unit(total(all.filter(v=>v.protocol===p)))).join("　"));
+      text("sample","最近 30 天 · 合成示例");
+      text("usage-note","演示数据 · 本页操作只影响本次查看。");
+      renderHistory();
+    }
+    get("usage-note").hidden = false;
+    text("notice","已载入演示成员。");
+    refresh();
+    ["history-start","history-end","history-user","history-protocol"].forEach(id => listen(id,"change",renderHistory));
+    listen("refresh","click",() => { refresh(); announce("示例列表已刷新。"); });
+    listen("create-member","click",() => configure({id:sequence,label:"演示成员 " + sequence,limit:20,proxy:true,web:true,expires:date(30)},true));
+    listen("logout","click",() => window.demoNavigate("login"));
+    listen("self-password","click",() => edit("修改登录密码","演示操作使用固定占位内容，无需输入密码。",() => {
+      input("示例密码","password","DEMO",{readOnly:true});
+      return () => { announce("已演示改密流程。"); return true; };
+    }));
+    listen("cancel","click",() => modal.close());
+    form.addEventListener("submit",e => { e.preventDefault(); if (confirmAction && confirmAction()) modal.close(); });
+  }
+
+  window.initDemoView = view => {
+    if (view === "login") login();
+    if (view === "dashboard") dashboard();
+    if (view === "admin") admin();
+  };
+})();
+
+
+(() => {
+  const views = ['login', 'dashboard', 'admin'];
+  let activeView = null;
+  function readRoute() {
+    const view = location.hash.substring(1);
+    return views.includes(view) ? view : 'login';
+  }
+  function mount(view) {
+    if (view === activeView) return;
+    activeView = view;
+    const template = document.getElementById('view-' + view);
+    for (const name of views) {
+      document.getElementById('css-' + name).media = name === view ? 'all' : 'not all';
+    }
+    document.getElementById('screen').replaceChildren(template.content.cloneNode(true));
+    document.title = template.dataset.title;
+    window.initDemoView(view);
+    window.scrollTo(0, 0);
+  }
+  window.demoNavigate = view => {
+    if (!views.includes(view)) return;
+    if (readRoute() !== view) location.hash = view;
+    mount(view);
+  };
+  window.addEventListener('hashchange', () => mount(readRoute()));
+  mount(readRoute());
+})();
 </script>
 </body>
 </html>
