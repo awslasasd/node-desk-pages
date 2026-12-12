@@ -39,6 +39,7 @@ test("shared light layout, local assets and demo routes", () => {
   assert.equal(css.split("{").length,css.split("}").length);
   const html = page("index.html");
   assert.match(html,/img-src 'self';/);
+  assert.ok(html.includes('href="https://node-desk.onrender.com/preview#routing-settings"'));
   assert.match(html,/src="network\.svg"/);
   const artwork = page("network.svg");
   assert.match(artwork,/viewBox="0 0 660 400"/);
