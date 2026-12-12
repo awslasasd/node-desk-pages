@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 660 400" fill="none">
+  <defs>
+    <linearGradient id="top" x1=".2" y1="0" x2=".82" y2=".93">
+      <stop stop-color="#9cdcff"/><stop offset=".37" stop-color="#548eff"/><stop offset="1" stop-color="#2459f4"/>
+    </linearGradient>
+    <linearGradient id="front"><stop stop-color="#5097ff"/><stop offset=".1" stop-color="#297aff"/><stop offset=".92" stop-color="#154cda"/><stop offset="1" stop-color="#396df4"/></linearGradient>
+    <linearGradient id="side"><stop stop-color="#183bb7"/><stop offset="1" stop-color="#387bfa"/></linearGradient>
+    <linearGradient id="light"><stop stop-color="#d6e9ff"/><stop offset=".06" stop-color="#f4faff"/><stop offset=".92" stop-color="#e4efff"/><stop offset="1" stop-color="#ccdeff"/></linearGradient>
+    <linearGradient id="shade"><stop stop-color="#9ebcfc"/><stop offset=".87" stop-color="#d6eaff"/><stop offset="1" stop-color="#c2dcff"/></linearGradient>
+    <linearGradient id="white" x1="0" x2="1" y1="0" y2=".76"><stop stop-color="#deebff"/><stop offset=".55" stop-color="white"/><stop offset="1" stop-color="#e0f0ff"/></linearGradient>
+    <linearGradient id="glass" x1=".23" y1="0" x2=".85" y2="1"><stop stop-color="#f3fcff"/><stop offset=".4" stop-color="#89d0ff"/><stop offset=".91" stop-color="#397aff"/></linearGradient>
+    <radialGradient id="halo"><stop stop-color="#719fff" stop-opacity=".42"/><stop offset="1" stop-color="#93bfff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="ball" cx=".33" cy=".22" r=".8"><stop stop-color="#b3ebff"/><stop offset=".46" stop-color="#529bff"/><stop offset="1" stop-color="#2364e7"/></radialGradient>
+    <filter id="blur" x="-40%" y="-70%" width="190%" height="240%"><feGaussianBlur stdDeviation="13"/></filter>
+    <path id="lid" d="M-118 -6 -14 -60 Q0 -67 14 -60 L118 -6 Q131 1 118 8 L14 62 Q0 69 -14 62 L-118 8 Q-131 1 -118 -6Z"/>
+    <path id="left" d="M-124.5 1 Q-125 5 -118 8 L-14 62 Q-7 65.5 0 65.5V103 Q-7 103 -14 99.5 L-118 45.5Q-124.5 42 -124.5 35Z"/>
+    <path id="right" d="M124.5 1 Q125 5 118 8 L14 62 Q7 65.5 0 65.5V103 Q7 103 14 99.5 L118 45.5Q124.5 42 124.5 35Z"/>
+    <g id="vent" stroke-linecap="round" stroke-width="3.2">
+      <path d="M34 67V79M41 63.4V75.4M48 59.8V71.8M55 56.2V68.2M62 52.6V64.6M69 49V61M76 45.4V57.4M83 41.8V53.8M90 38.2V50.2M97 34.6V46.6"/>
+    </g>
+    <g id="lamps" transform="matrix(1 .52 0 1 -100 37)">
+      <rect width="38" height="6" rx="3"/><circle cx="66" cy="3" r="3.5"/><circle cx="78" cy="3" r="3.5"/>
+    </g>
+    <g id="rack">
+      <use xlink:href="#lid" fill="url(#white)"/>
+      <use xlink:href="#right" fill="url(#shade)"/>
+      <use xlink:href="#left" fill="url(#light)"/>
+      <use xlink:href="#vent" stroke="#799eef"/>
+      <use xlink:href="#lamps" fill="#4b7ffe"/>
+      <path d="M-119 9 -14 63 Q0 70 14 63 L119 9" stroke="white" stroke-width="2"/>
+    </g>
+    <g id="core">
+      <use xlink:href="#lid" fill="url(#top)" stroke="#9ed1ff" stroke-width="2"/>
+      <use xlink:href="#right" fill="url(#side)"/>
+      <use xlink:href="#left" fill="url(#front)"/>
+      <use xlink:href="#lamps" fill="#a7fcff"/>
+      <use xlink:href="#vent" stroke="#142fa9"/>
+      <path d="M-119 8 -14 62 Q0 69 14 62 L119 8" stroke="#92ddff" stroke-width="2"/>
+    </g>
+    <g id="pin">
+      <ellipse rx="34" ry="18" fill="#6a98ff" opacity=".3" filter="url(#blur)"/>
+      <path d="M-26 -7V0C-26 19 26 19 26 0V-7" fill="url(#shade)"/>
+      <ellipse cy="-7" rx="26" ry="13" fill="url(#white)" stroke="#fff" stroke-width="2"/>
+      <ellipse cy="-7" rx="15" ry="7.5" fill="#a1c2ff"/>
+      <ellipse cy="-7" rx="10" ry="5" fill="#4478ff"/>
+      <circle cy="-18" r="9" fill="url(#ball)"/>
+    </g>
+    <g id="spark" fill="#74adff"><path d="M0 -10 Q1 -1 9 0 Q1 1 0 10 Q-1 1 -9 0 Q-1 -1 0 -10"/></g>
+    <g id="cube">
+      <path d="M-13 0 0 -7 13 0 0 7Z" fill="#e3f3ff" stroke="white" stroke-width=".8"/>
+      <path d="M-13 0 0 7V22L-13 15Z" fill="#8fbaff"/>
+      <path d="M13 0 0 7V22L13 15Z" fill="#4d87f5"/>
+    </g>
+  </defs>
+  <ellipse cx="341" cy="244" rx="316" ry="153" fill="url(#halo)"/>
+  <g stroke="#87aff8" stroke-width="1.3">
+    <ellipse cx="332" cy="233" rx="260" ry="124" stroke-dasharray="4 8" opacity=".6"/>
+    <ellipse cx="332" cy="233" rx="214" ry="99" opacity=".4"/>
+    <path d="m119 292 71-36q7-4 0-8l-54-28q-7-4-14 0l-45 24q-8 4-15 0l-47-24M236 121l-41-21q-7-4-15 0l-68 35M248 306l-37 19q-8 4-1 8l51 27M423 139l90-47q8-4 15 0l77 40m-175 70 81-42q7-4 15 0l58 30q7 4 15 0l48-25M428 284l100 52" opacity=".56"/>
+  </g>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path id="route" d="m92 176 103 54 64-33m-79 122 93-49m194 47-84-44m21-67 79 41 70-37M385 151l118-62" stroke="white" stroke-width="7"/>
+    <use xlink:href="#route" stroke="#598dfb" stroke-width="2.5"/>
+    <g fill="#6198fb" stroke="white" stroke-width="2">
+      <circle cx="195" cy="230" r="5.5"/><circle cx="483" cy="247" r="5.5"/><circle cx="261" cy="360" r="5"/><circle cx="580" cy="119" r="4"/><circle cx="528" cy="336" r="5"/>
+    </g>
+  </g>
+  <g transform="translate(330 241)">
+    <use xlink:href="#lid" transform="translate(0 32) scale(1.22)" fill="#376fe4" opacity=".39" filter="url(#blur)"/>
+    <use xlink:href="#lid" transform="translate(0 18) scale(1.24)" fill="url(#shade)" stroke="#95bbff"/>
+    <use xlink:href="#lid" transform="translate(0 10) scale(1.24)" fill="url(#white)" stroke="#fff" stroke-width="3"/>
+    <use xlink:href="#lid" transform="translate(0 3) scale(1.12)" fill="#c1daff" stroke="#98bfff" stroke-width="1.4"/>
+    <use xlink:href="#lid" transform="translate(0 3)" fill="#1d56dc" opacity=".52" filter="url(#blur)"/>
+    <use xlink:href="#rack" y="-55"/>
+    <use xlink:href="#lid" transform="translate(0 -66) scale(.95)" fill="#3371e6"/>
+    <use xlink:href="#rack" y="-110"/>
+    <use xlink:href="#lid" transform="translate(0 -121) scale(.95)" fill="#215fd6"/>
+    <use xlink:href="#core" y="-165"/>
+    <g transform="translate(0 -165) scale(1 .57)" stroke="white" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-46 -6 0 -31 46 -6 0 19Z" fill="white"/><path d="M-46 14 0 39 46 14" opacity=".82"/>
+    </g>
+  </g>
+  <use xlink:href="#pin" x="92" y="176"/>
+  <use xlink:href="#pin" x="179" y="320"/>
+  <use xlink:href="#pin" x="503" y="89"/>
+  <use xlink:href="#pin" x="553" y="210"/>
+  <use xlink:href="#pin" x="467" y="317"/>
+  <g transform="translate(435 199) rotate(9)">
+    <path d="M0 0 Q24 14 51 13V42Q51 92 0 119Q-51 98 -51 42V13Q-25 14 0 0Z" fill="#104bce" opacity=".32" filter="url(#blur)"/>
+    <path d="M0 0 Q24 14 51 13V42Q51 92 0 119Q-51 98 -51 42V13Q-25 14 0 0Z" fill="#4e91ff" stroke="#72c1ff" stroke-width="3"/>
+    <path d="M-5 -2 Q19 12 46 11V40Q46 90 -5 117Q-56 96 -56 40V11Q-30 12 -5 -2Z" fill="url(#glass)" stroke="white" stroke-width="3"/>
+    <path d="M-5 10 Q16 22 36 21V41Q36 83 -5 105Q-46 84 -46 41V21Q-26 22 -5 10Z" fill="url(#top)" stroke="#d9f8ff" stroke-width="1.5"/>
+    <path d="M-25 53 -10 68 17 38" stroke="white" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <use xlink:href="#cube" x="163" y="124"/>
+  <use xlink:href="#cube" transform="translate(513 270) scale(.8)"/>
+  <use xlink:href="#cube" transform="translate(279 339) scale(.64)"/>
+  <use xlink:href="#spark" x="474" y="140"/>
+  <use xlink:href="#spark" x="123" y="252"/>
+  <use xlink:href="#spark" x="217" y="54"/>
+  <circle cx="380" cy="342" r="6" fill="url(#ball)"/>
+  <circle cx="572" cy="269" r="4" fill="url(#ball)"/>
+  <circle cx="141" cy="75" r="5" fill="url(#ball)"/>
+</svg>

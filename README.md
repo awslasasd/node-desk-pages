@@ -1,4 +1,4 @@
-# 节点工作台
+# Node Desk · 节点工作台
 
 已有账号请[登录正式面板](https://node-desk.onrender.com/)领取自己的订阅并查看用量。新成员通常在 1 分钟内自动开通，用量约每 15 分钟更新。
 
@@ -12,4 +12,4 @@
 
 ## 本地检查
 
-改动内联脚本或样式时需同步更新各页 CSP 的 SHA-256 摘要。运行 `node --test test-pages.cjs` 检查摘要、链接处理和示例用量。
+首页、[成员演示](index.html#dashboard)、管理演示和本地工具共用浅色样式 `desk.css`。部署时将它和首页插画 `network.svg` 放在两个 HTML 文件的同一目录中。改动内联脚本时需同步更新各页 CSP 的 SHA-256 摘要。运行 `node --test test-pages.cjs` 检查摘要、静态资源、链接处理和示例用量。

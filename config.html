@@ -4,28 +4,36 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7nBUS3JNCpEWme3BhBAZiYjJnCTGl7wfkkJ56lzaM78='; style-src 'sha256-apWFYRY2wJ/GT19fxPedGVhCspTZTtpynYvT3XFgP8g='; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
-<title>节点工作台 · 多节点订阅与 Xray 配置</title>
-<style>
-:root {color-scheme:light;--ink:#19332b;--muted:#506359;--green:#215a44;--line:#cfd9cc;--paper:#f5f6ef;--card:#fffefa;font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
-* {box-sizing:border-box} [hidden]{display:none!important} body{margin:0;background:var(--paper);color:var(--ink)} button,input,textarea,select{font:inherit} button{cursor:pointer} button:disabled{opacity:.48;cursor:default} :focus-visible{outline:3px solid #348082;outline-offset:3px}
-header{border-bottom:1px solid var(--line);background:var(--card)}.bar,main{width:min(calc(100% - 2.5rem),67rem);margin:auto}.bar{min-height:4.3rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}.brand,.local{display:inline-flex;align-items:center;gap:.6rem}.brand{font-weight:750;letter-spacing:.035em}.symbol{width:2rem;height:2rem;border-radius:.55rem;background:#194c38;display:inline-flex;align-items:center;justify-content:center;gap:2px}.symbol i{width:3px;background:#c8ec99;height:10px;transform:skewY(-18deg)}.symbol i:nth-child(2){height:16px}.symbol i:last-child{height:6px}.local{font-size:.78rem;color:var(--muted)}.local:before{content:"";width:.47rem;height:.47rem;border-radius:50%;background:#5a9163}
-main{padding:clamp(2.2rem,5vw,4.7rem) 0 4rem}h1,h2,p{margin:0}h1{font-size:clamp(2rem,4.3vw,3.2rem);line-height:1.22;letter-spacing:-.055em}h2{font-size:1.25rem;line-height:1.35}.intro{margin:.75rem 0 1.8rem;color:var(--muted);max-width:43rem}.columns{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(0,1fr);gap:1.15rem;align-items:start}.card{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:clamp(1.1rem,2.9vw,2rem)}.card-title{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:1.2rem}.link-button{border:0;background:transparent;color:var(--green);font-weight:600;font-size:.83rem;padding:.3rem .15rem;text-decoration:underline;text-underline-offset:.21em}.grid{display:grid;grid-template-columns:minmax(0,1fr) 7.1rem;gap:.88rem .85rem}.full{grid-column:1/-1}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}
-label{display:block;color:var(--ink);font-size:.84rem;font-weight:650;margin:0 0 .28rem}input,textarea,select{width:100%;min-width:0;border:1px solid #aebdaf;color:var(--ink);background:white;border-radius:.46rem;min-height:2.7rem;padding:.48rem .65rem;font-size:.94rem}input::placeholder,textarea::placeholder{color:#738078}textarea{resize:vertical;overflow-wrap:anywhere}code,.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}input.mono,textarea.mono{font-size:.85rem}.hint,.sub{color:var(--muted);font-size:.83rem}.hint{margin:.3rem 0 0}.sub{margin:.55rem 0 1rem}.more{border-top:1px solid var(--line);margin:1.1rem 0}.more summary{cursor:pointer;padding:.7rem 0;color:var(--green);font-size:.86rem}.actions{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem}.btn{border:1px solid #a9baac;background:var(--card);color:var(--ink);padding:.52rem .9rem;min-height:2.65rem;font-size:.9rem;font-weight:650;border-radius:.45rem}.btn:hover:not(:disabled){background:#e8efe2}.primary{background:var(--green);border-color:var(--green);color:white}.primary:hover:not(:disabled){background:#174734}.importer{background:#f0f4e9;border:1px solid var(--line);border-radius:.6rem;padding:.9rem;margin-bottom:1.2rem}.importer .btn{margin-top:.4rem}
-.result{position:relative;border-top:4px solid var(--green)}.empty{display:flex;align-items:center;gap:.86rem;padding:1.05rem;background:#eff3e9;border:1px dashed #beccbb;border-radius:.65rem;color:var(--muted);font-size:.88rem}.empty-mark{display:inline-grid;place-items:center;flex:none;width:2rem;height:2rem;border:1px solid #91ae95;border-radius:50%;color:#567c58;font-weight:600}.guide{border-top:1px solid var(--line);margin-top:1.35rem;padding-top:1rem;font-size:.86rem;color:var(--muted)}.guide strong{color:var(--ink)}.guide p+p{margin-top:.55rem}.out{margin-top:.7rem}.notice{font-size:.88rem;margin-top:.7rem;color:#2a6740;word-break:break-word}.notice.error{color:#9d3428}.json-output{max-height:14rem}.footer-note{margin-top:1rem;color:var(--muted);font-size:.8rem}
-@media(max-width:47rem){.columns{grid-template-columns:1fr}.bar,main{width:min(calc(100% - 1.5rem),40rem)}main{padding-top:2rem}.intro{margin-bottom:1.15rem}}@media(max-width:23rem){.grid{grid-template-columns:minmax(0,1fr) 5rem}.pair{grid-template-columns:1fr}.bar{gap:.4rem}.local{font-size:.71rem}}
-.bundle {margin-top:1.15rem}
-.bundle .actions {margin-top:.65rem}
-.intro a {color:var(--green);text-underline-offset:.2em}
-</style>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7nBUS3JNCpEWme3BhBAZiYjJnCTGl7wfkkJ56lzaM78='; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>配置工具 · Node Desk</title>
+<link rel="stylesheet" href="desk.css">
 </head>
 <body>
-<header><div class="bar"><div class="brand"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i></span>节点工作台</div><span class="local">当前仅在浏览器中处理</span></div></header>
-<main>
-<h1>整理个人节点配置</h1>
-<p class="intro">正式面板提供同一台 VPS 的 5 条 REALITY 线路，包括 TCP、gRPC 和三种 XHTTP 模式（stream-one、stream-up、packet-up）。<a href="https://node-desk.onrender.com/">登录正式面板 ↗</a> 领取订阅并查看合计用量，或在本机<a href="#bundle">合并已有的节点链接</a>。</p>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-open" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+  <symbol id="i-controls" viewBox="0 0 24 24"><path d="M4 6h4m5 0h7M4 18h9m5 0h2M13 6a2.5 2.5 0 1 0-5 0 2.5 2.5 0 1 0 5 0ZM18 18a2.5 2.5 0 1 0-5 0 2.5 2.5 0 1 0 5 0Z"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5ZM14 3v5h5m-10 5h6m-6 4h4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 3.5 5.5V12q0 6 8.5 10 8.5-4 8.5-10V5.5ZM8.5 12l2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13.5a4.5 4.5 0 0 0 6.4 0l4-4a4.5 4.5 0 0 0-6.4-6.4L12 5M14 10.5a4.5 4.5 0 0 0-6.4 0l-4 4a4.5 4.5 0 0 0 6.4 6.4l2-2"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><path d="M8 8h12v13H8zM4 16H3V3h12v1"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+</svg>
+<header class="topbar"><div class="bar">
+  <a class="brand" href="index.html" aria-label="Node Desk 首页"><svg aria-hidden="true" viewBox="0 0 40 40" fill="none"><path d="m2 26 18 9 18-9v4L20 39 2 30Z" fill="#1947cb"/><path d="m2 18 18 9 18-9v5l-18 9-18-9Z" fill="#4382ff"/><path d="M2 11Q0 10 2 9L19 1q1-.5 2 0l17 8q2 1 0 2L21 20q-1 .5-2 0Z" fill="#2961f1"/><path d="M2 11 20 20v4L2 15Z" fill="#699dff"/><path d="m20 20 18-9v4l-18 9Z" fill="#164ad1"/></svg>Node Desk</a>
+  <nav aria-label="主导航"><a class="panel-link" href="https://node-desk.onrender.com/">登录正式面板<svg class="icon" aria-hidden="true"><use href="#i-open"></use></svg></a></nav>
+</div></header>
+<main class="stack">
+<header class="page-head">
+  <div>
+    <div class="identity"><span class="local"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>仅在本机处理</span></div>
+    <h1>节点配置工具</h1>
+    <p class="intro">填写 REALITY TCP 参数生成客户端配置，或将同一账号的多条链接合并为订阅文件。</p>
+  </div>
+  <a class="btn" href="#bundle"><svg class="icon" aria-hidden="true"><use href="#i-link"></use></svg>合并多条链接</a>
+</header>
 <div class="columns">
-<section class="card" aria-labelledby="settings"><div class="card-title"><h2 id="settings">REALITY TCP（Vision）</h2><button type="button" class="link-button" id="toggle-import" aria-expanded="false" aria-controls="importer">导入 TCP 链接</button></div>
+<section class="card" aria-labelledby="settings"><div class="card-title"><h2 id="settings"><span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-controls"></use></svg></span>REALITY TCP（Vision）</h2><button type="button" class="link-button" id="toggle-import" aria-expanded="false" aria-controls="importer">导入 TCP 链接</button></div>
 <div class="importer" id="importer" hidden><label for="uri-in">粘贴已有的 VLESS 链接</label><textarea class="mono" id="uri-in" rows="3" autocomplete="off" spellcheck="false" placeholder="vless://…"></textarea><button type="button" class="btn" id="import">从链接填写</button><p role="status" id="import-status" class="notice"></p></div>
 <form id="params" autocomplete="off">
 <div class="grid">
@@ -39,8 +47,8 @@ label{display:block;color:var(--ink);font-size:.84rem;font-weight:650;margin:0 0
 <div class="actions"><button class="btn primary" type="submit">生成客户端配置</button><button class="link-button" id="clear" type="button">清空</button></div><p role="status" id="form-status" class="notice"></p>
 </form>
 </section>
-<section class="card result" id="result" aria-labelledby="result-title"><h2 id="result-title">客户端配置</h2><p class="sub">为使用 Xray 内核的客户端生成。</p>
-<div id="empty" class="empty"><span class="empty-mark" aria-hidden="true">↓</span>填写参数后，节点链接和下载按钮会显示在这里。</div>
+<section class="card result" id="result" aria-labelledby="result-title"><h2 id="result-title"><span class="icon-tile violet"><svg class="icon" aria-hidden="true"><use href="#i-code"></use></svg></span>客户端配置</h2><p class="sub">适用于采用 Xray 内核的客户端。</p>
+<div id="empty" class="empty"><span class="empty-mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg></span>填写参数后，节点链接和下载按钮会显示在这里。</div>
 <div id="ready" hidden><div class="actions"><button class="btn primary" type="button" id="copy">复制节点链接</button><button class="btn" type="button" id="download">下载 Xray JSON</button><button class="btn" type="button" id="append">加入下方订阅</button></div>
 <details class="more" id="reveal"><summary>查看节点链接</summary><label for="uri-out">VLESS 分享链接</label><textarea readonly id="uri-out" class="mono" rows="4" spellcheck="false"></textarea></details>
 <p class="notice" id="result-status" role="status"></p></div>
@@ -48,13 +56,13 @@ label{display:block;color:var(--ink);font-size:.84rem;font-weight:650;margin:0 0
 </section>
 </div>
 <section id="bundle" class="card bundle" aria-labelledby="bundle-title">
-  <h2 id="bundle-title">合并多条节点链接</h2>
-  <p class="sub">请只放入同一成员的链接。可直接粘贴 TCP、gRPC 和 XHTTP 链接，也支持其他 VLESS 和 Hysteria 2 链接。每行一条，最多 16 条。</p>
+  <h2 id="bundle-title"><span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-link"></use></svg></span> 合并多条节点链接</h2>
+  <p class="sub">正式面板的 5 条线路包含 TCP、gRPC 和三种 XHTTP 模式。请只粘贴同一账号的链接，每行一条，最多 16 条。也支持其他 VLESS 和 Hysteria 2 链接。</p>
   <label for="bundle-links">个人节点列表</label>
   <textarea id="bundle-links" rows="5" class="mono" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="vless://…#TCP&#10;vless://…#gRPC&#10;vless://…#XHTTP-stream-one&#10;vless://…#XHTTP-stream-up&#10;vless://…#XHTTP-packet-up"></textarea>
   <div class="actions">
-    <button class="btn primary" type="button" id="copy-bundle">复制全部链接</button>
-    <button class="btn" type="button" id="download-bundle">下载 Base64 订阅</button>
+    <button class="btn primary" type="button" id="copy-bundle"><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>复制全部链接</button>
+    <button class="btn" type="button" id="download-bundle"><svg class="icon" aria-hidden="true"><use href="#i-save"></use></svg>下载 Base64 订阅</button>
     <button class="link-button" type="button" id="clear-bundle">清空列表</button>
   </div>
   <p class="notice" id="bundle-status" role="status"></p>

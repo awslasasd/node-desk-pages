@@ -4,1336 +4,84 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WUBAHMHv0Z7O3OYc0ZwNqVdBtLXTsQMboX9cxAXCDlw='; style-src 'sha256-oLpFK6lu26GOvU1RSeM+bQ8XxA0IKqBjZZBuL1GG5ug=' 'sha256-3shejq5dwQOj6Ll6JTg7oMhoazZWbQQubiWS1SefpTI=' 'sha256-XKcKbO9Mfpc2be0AIz6HQGBX+46U/WT7xD0FAONSINE='; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
-<title>个人 VPS · 正式面板与演示</title>
-<style id="css-login" media="all">
-@charset "UTF-8";
-:root {
-  color-scheme: light;
-  --background: #fafafa;
-  --text: #191919;
-  --muted: #858585;
-  --border: #dedede;
-  --field: #fff;
-  --focus: #777;
-  --button: #202020;
-  --button-text: #fff;
-  --danger: #b33737;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --background: #111;
-    --text: #ededed;
-    --muted: #888;
-    --border: #343434;
-    --field: #181818;
-    --focus: #aaa;
-    --button: #e8e8e8;
-    --button-text: #171717;
-    --danger: #ef9494;
-  }
-}
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --background: #111;
-  --text: #ededed;
-  --muted: #888;
-  --border: #343434;
-  --field: #181818;
-  --focus: #aaa;
-  --button: #e8e8e8;
-  --button-text: #171717;
-  --danger: #ef9494;
-}
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  min-height: 100vh;
-  min-height: 100svh;
-  display: grid;
-  place-items: center;
-  padding: 64px 24px;
-  background: var(--background);
-  color: var(--text);
-  font: 14px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
-  -webkit-font-smoothing: antialiased;
-}
-button, input, select { font: inherit; }
-button { cursor: pointer; touch-action: manipulation; }
-button:disabled { opacity: .5; cursor: wait; }
-[hidden] { display: none !important; }
-.login-panel { width: 100%; max-width: 320px; }
-header { margin-bottom: 36px; text-align: center; }
-h1 { margin: 0; font-size: 24px; font-weight: 550; letter-spacing: .02em; }
-.intro { margin: 16px 0 0; color: var(--muted); font-size: 12px; line-height: 1.9; text-wrap: pretty; }
-.field + .field { margin-top: 20px; }
-label { display: block; margin-bottom: 8px; font-size: 12px; font-weight: 500; }
-input, select {
-  width: 100%; min-width: 0; height: 46px; padding: 0 13px;
-  border: 1px solid var(--border); border-radius: 5px;
-  background: var(--field); color: var(--text);
-  outline: none; transition: border-color .15s;
-}
-input::placeholder { color: var(--muted); font-size: 13px; }
-input:focus, select:focus { border-color: var(--focus); }
-input:-webkit-autofill {
-  -webkit-text-fill-color: var(--text);
-  -webkit-box-shadow: 0 0 0 1000px var(--field) inset;
-  caret-color: var(--text);
-}
-.panel-link { display: block; text-align: center; text-decoration: none; }
-.support a { display: inline-block; margin-top: 12px; color: var(--text); text-underline-offset: 4px; }
-#login-form { border-top: 1px solid var(--border); padding-top: 24px; }
-#submit { background: var(--field); color: var(--text); border-color: var(--border); margin-top: 12px; }
-.submit {
-  width: 100%; min-height: 45px; margin-top: 28px; padding: 11px 16px;
-  border: 1px solid transparent; border-radius: 5px;
-  background: var(--button); color: var(--button-text);
-  font-size: 13px; font-weight: 550; letter-spacing: .05em;
-}
-.submit:hover:not(:disabled) { opacity: .88; }
-.support { margin: 24px 0 0; text-align: center; color: var(--muted); font-size: 11px; }
-.form-error { margin: 14px 0 0; color: var(--danger); font-size: 12px; }
-.theme-toggle {
-  position: fixed; top: 22px; right: 22px;
-  display: grid; place-items: center; width: 36px; height: 36px;
-  padding: 8px; border: 0; border-radius: 50%;
-  background: transparent; color: var(--muted);
-}
-.theme-toggle:hover { color: var(--text); }
-.theme-toggle svg { width: 18px; height: 18px; }
-.theme-toggle circle { fill: none; stroke: currentColor; stroke-width: 1.2; }
-.theme-toggle path { fill: currentColor; }
-button:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
-@media (max-width: 480px) {
-  .theme-toggle { top: 14px; right: 14px; }
-  input, select { font-size: 16px; }
-}
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
-
-#screen { display: contents; }
-</style>
-<style id="css-dashboard" media="not all">
-:root {
-  color-scheme: dark;
-  --bg: #111923;
-  --surface: #1b2735;
-  --subtle: #14202e;
-  --line: #2c3a4a;
-  --text: #edf2f7;
-  --muted: #9aaabd;
-  --accent: #22b899;
-  font-family:
-    Inter,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    "Microsoft YaHei",
-    sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  font-size: 14px;
-}
-* {
-  box-sizing: border-box;
-}
-body {
-  margin: 0;
-  line-height: 1.5;
-  background: radial-gradient(ellipse at top, #1b2738, var(--bg) 75%);
-  min-height: 100vh;
-}
-button,
-input,
-a,
-summary {
-  -webkit-tap-highlight-color: transparent;
-}
-button,
-input {
-  font: inherit;
-}
-button,
-a,
-summary {
-  touch-action: manipulation;
-}
-[hidden] {
-  display: none !important;
-}
-h1,
-h2,
-p {
-  margin: 0;
-}
-h1 {
-  font-size: 20px;
-  letter-spacing: -0.4px;
-}
-h2 {
-  font-size: 14px;
-  font-weight: 600;
-}
-.muted {
-  color: var(--muted);
-  font-size: 12px;
-}
-main {
-  max-width: 1460px;
-  margin: auto;
-  padding: 24px 28px;
-  display: grid;
-  gap: 16px;
-}
-header,
-.brand,
-.header-actions,
-.panel-head,
-.card-head,
-.subscription,
-.subscription-actions,
-.chart-controls {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-header,
-.panel-head,
-.card-head {
-  justify-content: space-between;
-}
-header {
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--line);
-}
-.brand-mark {
-  width: 36px;
-  height: 36px;
-  display: grid;
-  place-items: center;
-  border-radius: 10px;
-  background: #1c4d50;
-  color: #7ee1ce;
-  font-size: 24px;
-  font-weight: 700;
-}
-.brand p {
-  font-size: 12px;
-  color: var(--muted);
-  margin-top: 3px;
-}
-.header-actions {
-  gap: 8px;
-}
-.header-actions > span {
-  margin-right: 8px;
-}
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  white-space: nowrap;
-  text-decoration: none;
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 9px 14px;
-  cursor: pointer;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--text);
-  transition: background 0.15s;
-}
-.primary {
-  background: #159f86;
-  color: #fff;
-}
-.primary:hover {
-  background: #1bb59a;
-}
-.secondary {
-  background: #243449;
-  border-color: #3a4b60;
-}
-.secondary:hover {
-  background: #30435b;
-}
-.quiet {
-  background: transparent;
-  color: var(--muted);
-  border-color: var(--line);
-}
-.quiet:hover {
-  background: #243449;
-  color: var(--text);
-}
-.btn:disabled,
-.btn[aria-disabled="true"] {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-.btn[aria-disabled="true"] {
-  pointer-events: none;
-}
-.panel,
-.card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-}
-.panel {
-  padding: 18px 20px;
-}
-.subscription {
-  flex-direction: column;
-  align-items: stretch;
-  gap: 14px;
-}
-.subscription-body {
-  display: grid;
-  grid-template-columns: minmax(280px, 5fr) minmax(0, 7fr);
-  gap: 0 28px;
-  align-items: start;
-}
-.node-list {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 10px 0;
-  padding: 0;
-}
-.node-list li {
-  background: #183b40;
-  color: #92e6d6;
-  font-size: 12px;
-  border-radius: 6px;
-  padding: 5px 9px;
-}
-.header-actions { flex-wrap: wrap; justify-content: flex-end; }
-.subscription-step {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 10px;
-  align-content: start;
-}
-.subscription-add {
-  border-left: 1px solid var(--line);
-  padding-left: 28px;
-}
-.step-title {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  font-weight: 600;
-}
-.step-no {
-  display: inline-grid;
-  place-items: center;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: #1c4d50;
-  color: #7ee1ce;
-  font-size: 12px;
-}
-.client-cards {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-}
-.client-card {
-  position: relative;
-  display: flex;
-  align-items: center;
-  min-height: 38px;
-  padding: 6px 10px 6px 34px;
-  text-align: left;
-  color: var(--text);
-  background: var(--subtle);
-  border: 1px solid #3a4b60;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: border-color 0.15s, background 0.15s;
-}
-.client-card:hover {
-  border-color: #6b829d;
-  background: #1a2a3c;
-}
-.client-card:focus-visible {
-  outline: 2px solid #7ee1ce;
-  outline-offset: 2px;
-}
-.client-card[aria-pressed="true"] {
-  background: rgba(34, 184, 153, 0.14);
-  border-color: var(--accent);
-  box-shadow: 0 0 0 1px var(--accent);
-}
-.client-card::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 10px;
-  width: 16px;
-  height: 16px;
-  margin-top: -8px;
-  border: 2px solid #6b829d;
-  border-radius: 50%;
-}
-.client-card[aria-pressed="true"]::before {
-  border-color: var(--accent);
-  background: var(--accent);
-}
-.client-card[aria-pressed="true"]::after {
-  content: "";
-  position: absolute;
-  top: calc(50% - 5px);
-  left: 16px;
-  width: 4px;
-  height: 8px;
-  border: solid #0d1b24;
-  border-width: 0 2px 2px 0;
-  transform: rotate(45deg);
-}
-.client-name {
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.3;
-}
-.client-card[aria-pressed="true"] .client-name {
-  font-weight: 700;
-}
-.client-name small {
-  display: inline-block;
-  white-space: nowrap;
-  margin-left: 4px;
-  font-size: 10px;
-  font-weight: 500;
-  color: #e9b45a;
-}
-.client-name .recommend {
-  color: #7ee1ce;
-}
-.client-platform {
-  margin: 0;
-  font-size: 12px;
-  color: var(--muted);
-}
-.usage-note {
-  margin: -4px 2px 0;
-  font-size: 12px;
-  color: var(--muted);
-  line-height: 1.6;
-}
-.sub-warning {
-  margin: 0;
-  font-size: 12px;
-  font-weight: 600;
-  color: #ff6b6b;
-  flex: 0 0 auto;
-  white-space: nowrap;
-}
-.subscription-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.sub-link {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 8px;
-}
-.sub-label {
-  font-size: 12px;
-  color: var(--muted);
-  white-space: nowrap;
-}
-.sub-link input {
-  min-width: 0;
-  width: 100%;
-  background: var(--subtle);
-  color: var(--text);
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 8px 10px;
-  font-size: 12px;
-}
-.sub-link button {
-  padding: 7px 10px;
-}
-.stat-cards {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr 1fr 1fr;
-  gap: 14px;
-}
-.card {
-  padding: 17px 18px;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-}
-.card-head {
-  min-height: 22px;
-  gap: 8px;
-}
-.card-head h2 {
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 500;
-}
-.card-value {
-  font-size: 25px;
-  letter-spacing: -0.5px;
-  font-weight: 650;
-  line-height: 1.35;
-  margin: 18px 0 12px;
-  white-space: nowrap;
-}
-.quota-card .card-value {
-  font-size: 21px;
-  margin-top: 14px;
-}
-.quota-limit {
-  font-size: 14px;
-  color: var(--muted);
-  font-weight: 400;
-  letter-spacing: 0;
-}
-.card-foot {
-  font-size: 11px;
-  color: var(--muted);
-  margin-top: 8px;
-}
-.card-foot strong {
-  font-weight: 500;
-  color: #67cfba;
-}
-.meter {
-  height: 4px;
-  background: #101c29;
-  border-radius: 8px;
-  overflow: hidden;
-}
-.meter > div {
-  height: 100%;
-  width: 0;
-  background: var(--accent);
-  transition: width 0.25s;
-}
-.expiry-value {
-  font-size: 23px;
-}
-.panel-head {
-  margin-bottom: 14px;
-  flex-wrap: wrap;
-}
-.panel-head p {
-  margin-top: 4px;
-}
-.chart-controls {
-  gap: 16px;
-}
-.segmented {
-  display: flex;
-  background: var(--subtle);
-  padding: 3px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  gap: 2px;
-}
-.segmented button {
-  background: transparent;
-  border: 0;
-  color: var(--muted);
-  border-radius: 5px;
-  padding: 6px 11px;
-  cursor: pointer;
-  font-size: 12px;
-}
-.segmented button[aria-pressed="true"] {
-  background: #314359;
-  color: var(--text);
-}
-.chart-bars {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 8px;
-  height: 96px;
-  border-bottom: 1px solid var(--line);
-  padding-top: 8px;
-}
-.bar-col {
-  height: 100%;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  border: 0;
-  border-radius: 5px 5px 0 0;
-  padding: 0;
-  background: transparent;
-  cursor: pointer;
-}
-.bar-body {
-  width: min(70%, 36px);
-  background: #1bac91;
-  border-radius: 4px 4px 0 0;
-  transition: height 0.2s;
-  min-height: 0;
-}
-.bar-col:hover .bar-body,
-.bar-col:focus-visible .bar-body {
-  background: #54d3b8;
-}
-.chart-axis {
-  display: flex;
-  justify-content: space-between;
-  color: var(--muted);
-  font-size: 11px;
-  margin-top: 9px;
-}
-.daily-panel {
-  padding: 0;
-}
-.daily-panel > summary {
-  cursor: pointer;
-  padding: 15px 20px;
-  font-size: 13px;
-  color: #c9d7e4;
-}
-.daily-panel > summary span {
-  margin-left: 10px;
-  font-size: 11px;
-}
-.table-wrap {
-  padding: 0 20px 16px;
-  max-height: 300px;
-  overflow: auto;
-}
-table {
-  border-collapse: collapse;
-  width: 100%;
-  text-align: left;
-  white-space: nowrap;
-  font-size: 12px;
-}
-th {
-  font-size: 11px;
-  color: var(--muted);
-  font-weight: 500;
-  position: sticky;
-  top: 0;
-  background: var(--surface);
-}
-th,
-td {
-  padding: 10px 12px;
-  border-bottom: 1px solid var(--line);
-}
-th:not(:first-child),
-td:not(:first-child) {
-  text-align: right;
-}
-td:last-child {
-  font-weight: 600;
-}
-.notice {
-  border: 1px solid #846936;
-  border-radius: 8px;
-  padding: 10px 14px;
-  color: #f2ce89;
-  background: #493c252e;
-  font-size: 12px;
-}
-.notice.danger {
-  color: #ffb1a3;
-  border-color: #8c4c43;
-  background: #63342c2e;
-}
-footer {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  font-size: 10px;
-  color: var(--muted);
-}
-#toast {
-  position: fixed;
-  bottom: 22px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 50;
-  max-width: calc(100vw - 32px);
-  padding: 10px 18px;
-  background: #263a49;
-  border: 1px solid #4a6e7c;
-  border-radius: 9px;
-  box-shadow: 0 5px 20px #0005;
-  font-size: 13px;
-}
-#chart-tooltip {
-  position: fixed;
-  z-index: 40;
-  pointer-events: none;
-  padding: 10px 13px;
-  background: #101b29;
-  border: 1px solid #496077;
-  border-radius: 8px;
-  font-size: 12px;
-  box-shadow: 0 5px 20px #0005;
-}
-#chart-tooltip small {
-  display: block;
-  color: var(--muted);
-  margin-top: 4px;
-}
-button:focus-visible,
-a:focus-visible,
-summary:focus-visible,
-input:focus-visible {
-  outline: 2px solid #6aaeff;
-  outline-offset: 3px;
-}
-@media (min-width: 1000px) and (max-height: 800px) {
-  main {
-    padding-top: 16px;
-    gap: 12px;
-  }
-  .panel {
-    padding: 14px 18px;
-  }
-  .daily-panel {
-    padding: 0;
-  }
-  .card {
-    padding: 14px 16px;
-  }
-  .chart-bars {
-    height: 84px;
-  }
-  .card-value {
-    margin-top: 14px;
-  }
-  .daily-panel > summary {
-    padding: 12px 18px;
-  }
-}
-@media (max-width: 900px) {
-  .subscription-body {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
-  }
-  .subscription-add {
-    border-left: 0;
-    border-top: 1px solid var(--line);
-    padding: 14px 0 0;
-  }
-}
-@media (max-width: 1000px) {
-  .stat-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .subscription {
-    gap: 12px;
-  }
-  .quota-card .card-value {
-    font-size: 23px;
-  }
-  .card-value {
-    margin-top: 14px;
-  }
-}
-@media (max-width: 600px) {
-  .quota-limit {
-    display: block;
-    font-size: 12px;
-  }
-
-  main {
-    padding: 16px 14px;
-    gap: 12px;
-  }
-  header {
-    align-items: flex-start;
-    gap: 10px;
-  }
-  .brand-mark {
-    display: none;
-  }
-  h1 {
-    font-size: 17px;
-  }
-  .brand p {
-    font-size: 10px;
-  }
-  .header-actions {
-    gap: 5px;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-  }
-  .header-actions > span {
-    margin: 0 4px 0 0;
-    font-size: 11px;
-  }
-  .header-actions .btn {
-    padding: 6px 8px;
-    font-size: 11px;
-  }
-  .panel {
-    padding: 14px;
-  }
-  .daily-panel {
-    padding: 0;
-  }
-  .subscription-actions {
-    gap: 6px;
-  }
-  .subscription-actions > .btn {
-    flex: 1;
-    padding: 9px 4px;
-    font-size: 12px;
-  }
-  .step-no {
-    display: none;
-  }
-  .subscription-add .step-title {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-  .sub-link {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 6px;
-  }
-  .sub-label {
-    grid-column: 1 / -1;
-  }
-  .stat-cards {
-    gap: 10px;
-  }
-  .quota-card {
-    grid-column: 1 / -1;
-  }
-  
-  .expiry-card {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    grid-template-areas: "title value count" "title note note";
-    align-items: center;
-    column-gap: 14px;
-    row-gap: 2px;
-  }
-  .expiry-card .card-head {
-    display: contents;
-  }
-  .expiry-card .card-head h2 {
-    grid-area: title;
-  }
-  .expiry-card .expiry-value {
-    grid-area: value;
-    margin: 0;
-  }
-  .expiry-card #expiry-countdown {
-    grid-area: count;
-    justify-self: end;
-  }
-  .expiry-card .card-foot {
-    grid-area: note;
-    margin: 0;
-  }
-  .card {
-    padding: 12px;
-  }
-  .card-head {
-    flex-wrap: wrap;
-    gap: 0;
-  }
-  .card-head h2 {
-    font-size: 11px;
-  }
-  .card-head > .muted {
-    font-size: 10px;
-  }
-  .card-value,
-  .quota-card .card-value {
-    font-size: 18px;
-    white-space: normal;
-    line-height: 1.4;
-  }
-  .card-foot {
-    font-size: 10px;
-  }
-  .chart-controls {
-    width: 100%;
-    justify-content: space-between;
-    gap: 8px;
-  }
-  .chart-bars {
-    height: 90px;
-  }
-  .panel-head {
-    gap: 10px;
-  }
-  .table-wrap {
-    padding: 0 10px 12px;
-  }
-  th,
-  td {
-    padding: 10px 6px;
-  }
-  .daily-panel > summary {
-    padding: 13px 14px;
-  }
-
-  footer {
-    font-size: 10px;
-    line-height: 1.7;
-  }
-  .expiry-value {
-    overflow-wrap: anywhere;
-  }
-}
-
-
-.pwd-dialog {
-  background: #202e3f;
-  color: var(--text);
-  border: 1px solid #465970;
-  border-radius: 12px;
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
-  padding: 0;
-  max-width: 400px;
-  width: calc(100vw - 32px);
-  margin: auto;
-}
-.pwd-dialog::backdrop {
-  background: rgba(10, 17, 26, 0.75);
-  backdrop-filter: blur(2px);
-}
-.pwd-form {
-  padding: 20px 22px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-.dialog-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.dialog-head h2 {
-  font-size: 16px;
-  font-weight: 600;
-  margin: 0;
-}
-.dialog-close {
-  background: transparent;
-  border: none;
-  color: var(--muted);
-  font-size: 20px;
-  cursor: pointer;
-  line-height: 1;
-  padding: 4px;
-}
-.dialog-close:hover {
-  color: var(--text);
-}
-.dialog-desc {
-  font-size: 12px;
-  color: var(--muted);
-  line-height: 1.5;
-  margin-top: -6px;
-}
-.form-group {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.form-group label {
-  font-size: 12px;
-  color: var(--muted);
-}
-.form-group input {
-  background: var(--subtle);
-  color: var(--text);
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 9px 11px;
-  font-size: 13px;
-}
-.form-group input:focus {
-  outline: none;
-  border-color: #159f86;
-}
-.dialog-error {
-  background: #4b1b1b;
-  color: #ff9999;
-  padding: 8px 10px;
-  border-radius: 6px;
-  font-size: 12px;
-  line-height: 1.4;
-}
-.dialog-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 10px;
-  margin-top: 6px;
-}
-
-#screen { display: contents; }
-</style>
-<style id="css-admin" media="not all">
-:root {
-  color-scheme: dark;
-  font-family: Inter, "Segoe UI", "Microsoft YaHei", sans-serif;
-  background: #111519;
-  color: #e7ecef;
-  font-size: 14px;
-}
-* {
-  box-sizing: border-box;
-}
-body {
-  margin: 0;
-}
-main {
-  max-width: 1440px;
-  margin: auto;
-  padding: 26px 32px;
-}
-header,
-.heading,
-nav,
-.buttons {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-h1 {
-  font-size: 26px;
-  margin: 6px 0;
-}
-h2 {
-  font-size: 17px;
-  margin: 0;
-}
-.muted,
-footer {
-  color: #95a2ac;
-  font-size: 12px;
-}
-button,
-input,
-select {
-  font: inherit;
-}
-button {
-  border: 1px solid #36424b;
-  background: #252e35;
-  color: #e7ecef;
-  border-radius: 7px;
-  padding: 8px 12px;
-  cursor: pointer;
-}
-button:hover {
-  background: #35424b;
-}
-button:disabled {
-  opacity: 0.5;
-  cursor: wait;
-}
-.primary {
-  background: #147c83;
-  border-color: #147c83;
-}
-.summary {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 12px;
-  margin: 18px 0;
-}
-.metric,
-.panel {
-  background: #1b2228;
-  border: 1px solid #2d363e;
-  border-radius: 10px;
-  padding: 17px;
-}
-.metric strong {
-  display: block;
-  font-size: 23px;
-  margin-top: 9px;
-}
-.metric span {
-  color: #a8b5bf;
-}
-.metric small {
-  display: block;
-  margin-top: 4px;
-}
-.panel {
-  margin-bottom: 14px;
-}
-.heading {
-  margin-bottom: 12px;
-}
-.scroll {
-  overflow: auto;
-}
-table {
-  width: 100%;
-  border-collapse: collapse;
-  white-space: nowrap;
-}
-th,
-td {
-  text-align: left;
-  padding: 13px 9px;
-  border-bottom: 1px solid #303a42;
-}
-th {
-  color: #99aab7;
-  font-size: 12px;
-  font-weight: 500;
-}
-td small {
-  display: block;
-  color: #94a2ad;
-  margin-top: 5px;
-}
-td button {
-  font-size: 12px;
-  padding: 6px 8px;
-  margin: 2px;
-}
-.ok {
-  color: #70c9b5;
-}
-.off {
-  color: #e7a77a;
-}
-summary {
-  cursor: pointer;
-  color: #b7c4ce;
-}
-details p {
-  line-height: 1.7;
-  font-size: 13px;
-}
-#notice {
-  font-size: 13px;
-  color: #a4b6c2;
-  min-height: 18px;
-}
-footer {
-  margin: 20px 0;
-}
-dialog {
-  color: inherit;
-  background: #1b2228;
-  border: 1px solid #46545e;
-  border-radius: 12px;
-  width: min(440px, 94vw);
-  padding: 25px;
-}
-dialog::backdrop {
-  background: #0009;
-}
-label {
-  display: block;
-  margin: 16px 0 7px;
-  color: #bac7d0;
-}
-input,
-select {
-  width: 100%;
-  padding: 11px;
-  border: 1px solid #43515b;
-  border-radius: 6px;
-  background: #11181e;
-  color: inherit;
-}
-.buttons {
-  justify-content: flex-end;
-  margin-top: 22px;
-}
-.buttons[hidden] {
-  display: none;
-}
-.link-button {
-  margin-top: 10px;
-  font-size: 12px;
-  padding: 6px 10px;
-}
-.delete-member {
-  display: block;
-  margin: 7px 0 0;
-  border-color: #794944;
-  color: #ffb9ab;
-  background: transparent;
-}
-.delete-member:hover, .confirm-delete {
-  background: #8d352d;
-  border-color: #b85448;
-  color: #fff;
-}
-.confirm-delete:hover { background: #aa4237; }
-#members td[colspan] { white-space: normal; }
-textarea {
-  width: 100%;
-  padding: 11px;
-  margin-top: 6px;
-  border: 1px solid #43515b;
-  border-radius: 6px;
-  background: #11181e;
-  color: inherit;
-  font: inherit;
-  line-height: 1.8;
-  resize: none;
-  white-space: pre;
-  overflow-x: auto;
-}
-#edit-error {
-  color: #f3aa93;
-  font-size: 13px;
-}
-nav a { color: #8fe3d0; text-underline-offset: 4px; white-space: nowrap; }
-@media (max-width: 800px) {
-  main {
-    padding: 18px 15px;
-  }
-  .summary {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .metric:last-child {
-    grid-column: 1/-1;
-  }
-  header {
-    align-items: flex-start;
-  }
-  nav {
-    flex-wrap: wrap;
-    justify-content: flex-end;
-  }
-  nav button {
-    font-size: 12px;
-    padding: 7px;
-  }
-  .heading {
-    display: block;
-  }
-  .heading span {
-    display: block;
-    margin-top: 8px;
-  }
-}
-
-.filters {
-  display: flex;
-  gap: 18px;
-  flex-wrap: wrap;
-}
-.filters label {
-  font-size: 12px;
-}
-.filters select {
-  display: block;
-  padding: 10px;
-  background: #11181e;
-  color: inherit;
-  border: 1px solid #43515b;
-  border-radius: 6px;
-  margin-top: 7px;
-}
-.filters input {
-  margin-top: 7px;
-}
-
-.account-name {
-  border: 0;
-  padding: 0;
-  background: transparent;
-  font-weight: 600;
-  text-decoration: underline dotted;
-  text-underline-offset: 4px;
-}
-.account-note {
-  max-width: 180px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.usage-note { margin: 0 2px 4px; line-height: 1.6; }
-
-#screen { display: contents; }
-</style>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-TsI4JUWF4tUqe5iVHZ6o/MTj4iyUJgD0S6BXwZnZ5dQ='; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
+<title>Node Desk · 个人节点工作台</title>
+<link rel="stylesheet" href="desk.css">
 </head>
 <body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-panel" viewBox="0 0 24 24"><path d="M3 8V4h18v16H3V8Zm0 1h18M9 9v11"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-open" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-controls" viewBox="0 0 24 24"><path d="M4 6h4m5 0h7M4 18h9m5 0h2M13 6a2.5 2.5 0 1 0-5 0 2.5 2.5 0 1 0 5 0ZM18 18a2.5 2.5 0 1 0-5 0 2.5 2.5 0 1 0 5 0Z"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><path d="M16 8a4 4 0 1 0-8 0 4 4 0 1 0 8 0ZM4.5 21v-1a5.5 5.5 0 0 1 5.5-5.5h4a5.5 5.5 0 0 1 5.5 5.5v1"/></symbol>
+  <symbol id="i-group" viewBox="0 0 24 24"><path d="M13 8a3.5 3.5 0 1 0-7 0 3.5 3.5 0 1 0 7 0ZM2.5 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a5 5 0 0 1 3.5 4.8v1"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 3.5 5.5V12q0 6 8.5 10 8.5-4 8.5-10V5.5ZM8.5 12l2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-4L3 10m0-6v6h6M4 13a8 8 0 0 0 14 4l3-3m0 6v-6h-6"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4H4v16h6m-1-8h12m-5-5 5 5-5 5"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13.5a4.5 4.5 0 0 0 6.4 0l4-4a4.5 4.5 0 0 0-6.4-6.4L12 5M14 10.5a4.5 4.5 0 0 0-6.4 0l-4 4a4.5 4.5 0 0 0 6.4 6.4l2-2"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><path d="M8 8h12v13H8zM4 16H3V3h12v1"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 18a9 9 0 1 1 16 0ZM11 16l5-6M6 12h.5M12 7v.7"/></symbol>
+  <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 0-18 0 9 9 0 1 0 18 0ZM12 7v5l3 2"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M4 5h16v16H4zM8 3v4m8-4v4M4 10h16M8 14h2m4 0h2m-8 3h2"/></symbol>
+  <symbol id="i-bars" viewBox="0 0 24 24"><path d="M4 20V10m5 10V4m6 16v-7m5 7V8"/></symbol>
+</svg>
+<header class="topbar"><div class="bar">
+  <a class="brand" href="#login" aria-label="Node Desk 首页"><svg aria-hidden="true" viewBox="0 0 40 40" fill="none"><path d="m2 26 18 9 18-9v4L20 39 2 30Z" fill="#1947cb"/><path d="m2 18 18 9 18-9v5l-18 9-18-9Z" fill="#4382ff"/><path d="M2 11Q0 10 2 9L19 1q1-.5 2 0l17 8q2 1 0 2L21 20q-1 .5-2 0Z" fill="#2961f1"/><path d="M2 11 20 20v4L2 15Z" fill="#699dff"/><path d="m20 20 18-9v4l-18 9Z" fill="#164ad1"/></svg>Node Desk</a>
+  <nav aria-label="主导航"><a class="tool-link" href="config.html"><svg class="icon" aria-hidden="true"><use href="#i-controls"></use></svg>配置工具</a><a class="panel-link" href="https://node-desk.onrender.com/">登录正式面板<svg class="icon" aria-hidden="true"><use href="#i-open"></use></svg></a></nav>
+</div></header>
 <div id="screen"></div>
 <noscript><a href="https://node-desk.onrender.com/">登录正式面板</a>。请启用 JavaScript 以查看公开演示。</noscript>
-<template id="view-login" data-title="个人 VPS · 正式面板与演示">
-<button
-      class="theme-toggle"
-      id="theme"
-      type="button"
-      aria-label="切换明暗主题"
-      title="切换明暗主题"
-    >
-      <svg viewBox="0 0 20 20" aria-hidden="true">
-        <circle cx="10" cy="10" r="6.5" />
-        <path d="M10 3.5a6.5 6.5 0 0 1 0 13z" />
-      </svg>
-    </button>
-    <main class="login-panel" aria-labelledby="login-title">
-      <header>
-        <h1 id="login-title">个人 VPS</h1>
-        <p class="intro">一份个人订阅，5 条线路可选。<br>新成员通常在 1 分钟内自动开通，用量约每 15 分钟更新。</p>
-        <a class="submit panel-link" href="https://node-desk.onrender.com/">登录正式面板 ↗</a>
-      </header>
-      <form id="login-form">
-        <div class="field">
-          <label for="username">选择演示身份</label>
-          <select id="username" aria-label="演示账号"><option value="dashboard">成员演示</option><option value="admin">管理员演示</option></select>
+<template id="view-login" data-title="Node Desk · 个人节点工作台">
+  <div class="landing">
+    <main aria-labelledby="login-title">
+      <div class="hero">
+        <span class="badge"><svg class="icon" aria-hidden="true"><use href="#i-link"></use></svg>个人订阅 · 5 条线路</span>
+        <h1 id="login-title">个人<span>节点工作台</span></h1>
+        <p class="intro">用一份订阅管理所有线路，随时查看用量与有效期。</p>
+        <img class="network" src="network.svg" width="660" height="400" alt="">
+      </div>
+      <section class="card access" aria-labelledby="access-title">
+        <h2 id="access-title">进入工作台</h2>
+        <p class="intro">通常 1 分钟内自动开通，用量约每 15 分钟更新。</p>
+        <a class="btn primary" href="https://node-desk.onrender.com/">登录正式面板 <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        <div class="divider">免登录体验</div>
+        <div class="demo-links">
+          <a class="demo-link" href="#dashboard">
+            <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-person"></use></svg></span><span><b>成员演示</b><span class="muted">查看订阅、额度与每日用量</span></span><svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg>
+          </a>
+          <a class="demo-link" href="#admin">
+            <span class="icon-tile violet"><svg class="icon" aria-hidden="true"><use href="#i-group"></use></svg></span><span><b>管理员演示</b><span class="muted">管理示例账号与流量记录</span></span><svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg>
+          </a>
         </div>
-        <button class="submit" type="submit" id="submit">
-          进入成员演示
-        </button>
-      </form>
-      <p class="support">公开演示 · 所有账号和用量均为虚构示例<br><a href="config.html">在本机整理节点链接 →</a></p>
+        <p class="support"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>演示使用虚构数据，不影响正式账号</p>
+      </section>
     </main>
+  </div>
 </template>
-<template id="view-dashboard" data-title="个人 VPS">
-<main>
-      <header>
-        <div class="brand">
-          <span class="brand-mark" aria-hidden="true">V.</span>
-          <div>
-            <h1>个人 VPS</h1>
-            <p id="status-text" role="status">公开演示 · 虚构成员与用量</p>
-          </div>
+<template id="view-dashboard" data-title="成员演示 · Node Desk">
+<main class="stack">
+      <header class="page-head">
+        <div>
+          <div class="identity"><span class="badge">成员演示</span><span id="current-user"></span></div>
+          <h1>我的工作台</h1>
+          <p id="status-text" class="muted" role="status">公开演示 · 虚构成员与用量</p>
         </div>
         <div class="header-actions">
-          <a class="btn primary" href="https://node-desk.onrender.com/">登录正式面板 ↗</a>
-          <span id="current-user" class="muted">—</span
-          ><button class="btn secondary" id="change-pwd-btn" type="button">
-            修改密码</button
-          ><button class="btn secondary" id="refresh-btn" type="button">
-            刷新</button
-          ><button class="btn quiet" id="logout-btn" type="button">退出</button>
+          <button id="refresh-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>刷新</button>
+          <button id="change-pwd-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>修改密码</button>
+          <button class="quiet" id="logout-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-logout"></use></svg>退出演示</button>
         </div>
       </header>
       <p id="notice" class="notice" role="status" hidden></p>
       <section class="panel subscription" aria-labelledby="subscription-title">
         <div class="subscription-intro">
-          <h2 id="subscription-title">个人订阅 · 5 条示例线路</h2>
+          <h2 id="subscription-title"><span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-link"></use></svg></span>个人订阅 <span class="badge">5 条示例线路</span></h2>
           <ul class="node-list" aria-label="VLESS REALITY 线路">
             <li>TCP</li>
             <li>gRPC</li>
@@ -1352,15 +100,15 @@ nav a { color: #8fe3d0; text-underline-offset: 4px; white-space: nowrap; }
           <div class="subscription-step subscription-add">
             <p class="step-title"><span class="step-no" aria-hidden="true">2</span><span id="step2-title">添加订阅</span></p>
             <div class="subscription-actions">
-              <a class="btn primary" id="import-btn" href="#" aria-disabled="true" hidden>一键导入</a>
-              <button class="btn secondary" id="copy-btn" type="button" disabled>复制订阅</button>
+              <a class="btn primary" id="import-btn" href="#" aria-disabled="true" hidden><svg class="icon" aria-hidden="true"><use href="#i-open"></use></svg>一键导入</a>
+              <button class="btn secondary" id="copy-btn" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>复制订阅</button>
               <a
                 class="btn secondary"
                 id="download-yaml-btn"
                 href="#"
                 download="config.yaml"
                 aria-disabled="true"
-                >下载 YAML</a
+                ><svg class="icon" aria-hidden="true"><use href="#i-save"></use></svg>下载 YAML</a
               >
               <p class="sub-warning">请勿转发专属链接。</p>
             </div>
@@ -1383,7 +131,7 @@ nav a { color: #8fe3d0; text-underline-offset: 4px; white-space: nowrap; }
       <section class="stat-cards" aria-label="个人用量概览">
         <article class="card quota-card">
           <div class="card-head">
-            <h2>本期已用</h2>
+            <h2><span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-gauge"></use></svg></span>本期已用</h2>
             <span id="quota-percent" class="muted">—</span>
           </div>
           <div class="card-value" id="card-quota-val">—</div>
@@ -1403,21 +151,21 @@ nav a { color: #8fe3d0; text-underline-offset: 4px; white-space: nowrap; }
         </article>
         <article class="card">
           <div class="card-head">
-            <h2>今日（0 点起）</h2>
+            <h2><span class="icon-tile mint"><svg class="icon" aria-hidden="true"><use href="#i-pulse"></use></svg></span>今日用量</h2>
           </div>
           <div class="card-value" id="card-today-val">—</div>
           <p class="card-foot" id="card-today-detail">—</p>
         </article>
         <article class="card">
           <div class="card-head">
-            <h2>昨日</h2>
+            <h2><span class="icon-tile violet"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg></span>昨日用量</h2>
           </div>
           <div class="card-value" id="card-yesterday-val">—</div>
           <p class="card-foot" id="card-yesterday-detail">—</p>
         </article>
         <article class="card expiry-card">
           <div class="card-head">
-            <h2>有效期</h2>
+            <h2><span class="icon-tile amber"><svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg></span>有效期</h2>
             <span class="muted" id="expiry-countdown">—</span>
           </div>
           <div class="card-value expiry-value" id="card-expiry-val">—</div>
@@ -1428,7 +176,7 @@ nav a { color: #8fe3d0; text-underline-offset: 4px; white-space: nowrap; }
       <section class="panel trend" aria-labelledby="chart-title">
         <div class="panel-head">
           <div>
-            <h2 id="chart-title">每日用量</h2>
+            <h2 id="chart-title"><span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-bars"></use></svg></span>每日用量</h2>
             <p class="muted" id="chart-range-text">仅展示已采集的日期</p>
           </div>
           <div class="chart-controls">
@@ -1512,27 +260,26 @@ nav a { color: #8fe3d0; text-underline-offset: 4px; white-space: nowrap; }
       </form>
     </dialog>
 </template>
-<template id="view-admin" data-title="管理演示 · 个人 VPS">
-<main>
-      <header>
+<template id="view-admin" data-title="管理演示 · Node Desk">
+<main class="stack">
+      <header class="page-head">
         <div>
-          <span class="muted">个人 VPS</span>
-          <h1>账号管理 · 演示</h1>
+          <div class="identity"><span class="badge">管理员演示</span></div>
+          <h1>账号管理</h1>
+          <p id="notice" class="muted" role="status">公开演示 · 虚构成员与管理记录</p>
         </div>
-        <nav>
-          <a href="https://node-desk.onrender.com/">登录正式面板 ↗</a>
-          <button id="create-member">新增成员</button>
-          <button id="refresh">刷新</button
-          ><button id="self-password">修改密码</button
-          ><button id="logout">退出</button>
-        </nav>
+        <div class="header-actions">
+          <button class="primary" id="create-member"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>新增成员</button>
+          <button id="refresh"><svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>刷新</button>
+          <button id="self-password"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>修改密码</button>
+          <button class="quiet" id="logout"><svg class="icon" aria-hidden="true"><use href="#i-logout"></use></svg>退出演示</button>
+        </div>
       </header>
-      <p id="notice" role="status">公开演示 · 虚构成员与管理记录</p>
       <section id="summary" class="summary"></section>
       <p class="muted usage-note" id="usage-note" hidden></p>
-      <section class="panel">
+      <section class="panel roster">
         <div class="heading">
-          <h2>成员</h2>
+          <h2><span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-group"></use></svg></span>成员列表</h2>
           <span class="muted"
             >每人 5 条示例线路 · 用量按账号汇总</span
           >
@@ -1661,7 +408,6 @@ nav a { color: #8fe3d0; text-underline-offset: 4px; white-space: nowrap; }
   ];
   const logs = [{when: date(0), who: "演示管理员", member: "演示成员 A", action: "初始化示例", status: "完成"}];
   const demoSub = "DEMO-SUBSCRIPTION / 仅供界面演示";
-  let theme = document.documentElement.dataset.theme || "auto";
   let sequence = 3;
 
   function historyFor(m) {
@@ -1684,30 +430,6 @@ nav a { color: #8fe3d0; text-underline-offset: 4px; white-space: nowrap; }
       node.hideTimer = setTimeout(() => { node.hidden = true; }, 3200);
     }
   }
-  function login() {
-    const picker = get("username");
-    const update = () => text("submit", picker.value === "admin" ? "进入管理演示" : "进入成员演示");
-    picker.addEventListener("change", update);
-    update();
-    if (theme === "auto") document.documentElement.removeAttribute("data-theme");
-    else document.documentElement.dataset.theme = theme;
-    const setThemeLabel = () => {
-      const dark = theme === "dark" || (theme === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches);
-      get("theme").setAttribute("aria-label", dark ? "切换到浅色主题" : "切换到深色主题");
-      return dark;
-    };
-    setThemeLabel();
-    listen("theme","click",() => {
-      theme = setThemeLabel() ? "light" : "dark";
-      document.documentElement.dataset.theme = theme;
-      setThemeLabel();
-    });
-    listen("login-form","submit", e => {
-      e.preventDefault();
-      window.demoNavigate(picker.value === "admin" ? "admin" : "dashboard");
-    });
-  }
-
   function dashboard() {
     const m = members[0];
     listen("logout-btn","click",() => window.demoNavigate("login"));
@@ -1726,7 +448,7 @@ nav a { color: #8fe3d0; text-underline-offset: 4px; white-space: nowrap; }
     function stats() {
       const used = total(monthEntries(entries));
       const percent = Math.min(100, Math.round(used * 100 / (m.limit * 1024)));
-      text("status-text","演示数据 · 当前页面内模拟");
+      text("status-text","当前展示示例数据，操作仅在本页生效。");
       text("current-user",m.label);
       text("card-quota-val",entries.length ? unit(used) : "—");
       get("card-quota-val").append(create("small", " / " + m.limit + " GiB", "quota-limit"));
@@ -1982,7 +704,6 @@ nav a { color: #8fe3d0; text-underline-offset: 4px; white-space: nowrap; }
   }
 
   window.initDemoView = view => {
-    if (view === "login") login();
     if (view === "dashboard") dashboard();
     if (view === "admin") admin();
   };
@@ -2000,9 +721,6 @@ nav a { color: #8fe3d0; text-underline-offset: 4px; white-space: nowrap; }
     if (view === activeView) return;
     activeView = view;
     const template = document.getElementById('view-' + view);
-    for (const name of views) {
-      document.getElementById('css-' + name).media = name === view ? 'all' : 'not all';
-    }
     document.getElementById('screen').replaceChildren(template.content.cloneNode(true));
     document.title = template.dataset.title;
     window.initDemoView(view);

@@ -15,6 +15,12 @@ for (const file of ["index.html", "config.html"]) {
     const policy = html.match(/Content-Security-Policy" content="([^"]+)"/)[1];
     assert.match(policy,/connect-src 'none'/);
     assert.match(policy,/form-action 'none'/);
+    assert.match(policy,/style-src 'self';/);
+    assert.match(html,/<link rel="stylesheet" href="desk\.css">/);
+    assert.match(html,/Node Desk 首页/);
+    for (const [,icon] of html.matchAll(/<use href="#([^"]+)"/g)) {
+      assert.ok(html.includes('<symbol id="' + icon + '"'),"missing symbol " + icon);
+    }
     assert.doesNotMatch(policy,/unsafe-inline/);
     for (const [, tag, content] of html.matchAll(/<(style|script)\b[^>]*>([\s\S]*?)<\/\1>/g)) {
       const digest = createHash("sha256").update(content).digest("base64");
@@ -25,6 +31,23 @@ for (const file of ["index.html", "config.html"]) {
     assert.match(html,/href="https:\/\/node-desk\.onrender\.com\/"/);
   });
 }
+
+test("shared light layout, local assets and demo routes", () => {
+  const css = page("desk.css");
+  assert.match(css,/color-scheme:\s*light/);
+  assert.doesNotMatch(css,/prefers-color-scheme|@import|url\(/i);
+  assert.equal(css.split("{").length,css.split("}").length);
+  const html = page("index.html");
+  assert.match(html,/img-src 'self';/);
+  assert.match(html,/src="network\.svg"/);
+  const artwork = page("network.svg");
+  assert.match(artwork,/viewBox="0 0 660 400"/);
+  assert.doesNotMatch(artwork,/<script|<image|href="(?!#)/i);
+  for (const route of ["login","dashboard","admin"]) {
+    assert.ok(html.includes('href="#' + route + '"'));
+    assert.ok(html.includes('<template id="view-' + route + '"'));
+  }
+});
 
 const element = {addEventListener() {}};
 const config = runInNewContext(inline(page("config.html")) + "\n({bundleLinks, encodeBundle, validate, generate, parseLink})",{
