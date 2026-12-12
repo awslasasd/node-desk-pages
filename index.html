@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-THIFm7dw6iXcJojZ7WM2be8PqQUq+iZrQHQ6F5XijPM='; style-src 'sha256-oLpFK6lu26GOvU1RSeM+bQ8XxA0IKqBjZZBuL1GG5ug=' 'sha256-3shejq5dwQOj6Ll6JTg7oMhoazZWbQQubiWS1SefpTI=' 'sha256-WLE9Ur+efBgFoErSHQj3Qay54d11gRArAXx72fWmffQ='; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WUBAHMHv0Z7O3OYc0ZwNqVdBtLXTsQMboX9cxAXCDlw='; style-src 'sha256-oLpFK6lu26GOvU1RSeM+bQ8XxA0IKqBjZZBuL1GG5ug=' 'sha256-3shejq5dwQOj6Ll6JTg7oMhoazZWbQQubiWS1SefpTI=' 'sha256-XKcKbO9Mfpc2be0AIz6HQGBX+46U/WT7xD0FAONSINE='; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
 <title>个人 VPS · 正式面板与演示</title>
 <style id="css-login" media="all">
 @charset "UTF-8";
@@ -1173,6 +1173,20 @@ select {
   font-size: 12px;
   padding: 6px 10px;
 }
+.delete-member {
+  display: block;
+  margin: 7px 0 0;
+  border-color: #794944;
+  color: #ffb9ab;
+  background: transparent;
+}
+.delete-member:hover, .confirm-delete {
+  background: #8d352d;
+  border-color: #b85448;
+  color: #fff;
+}
+.confirm-delete:hover { background: #aa4237; }
+#members td[colspan] { white-space: normal; }
 textarea {
   width: 100%;
   padding: 11px;
@@ -1498,12 +1512,12 @@ nav a { color: #8fe3d0; text-underline-offset: 4px; white-space: nowrap; }
       </form>
     </dialog>
 </template>
-<template id="view-admin" data-title="管理 · 个人 VPS">
+<template id="view-admin" data-title="管理演示 · 个人 VPS">
 <main>
       <header>
         <div>
           <span class="muted">个人 VPS</span>
-          <h1>账户管理</h1>
+          <h1>账号管理 · 演示</h1>
         </div>
         <nav>
           <a href="https://node-desk.onrender.com/">登录正式面板 ↗</a>
@@ -1591,7 +1605,7 @@ nav a { color: #8fe3d0; text-underline-offset: 4px; white-space: nowrap; }
       </details>
       <footer>公开演示 · 成员操作仅影响示例数据</footer>
     </main>
-    <dialog id="editor">
+    <dialog id="editor" aria-labelledby="edit-title" aria-describedby="edit-description">
       <form id="edit-form">
         <h2 id="edit-title"></h2>
         <p id="edit-description" class="muted"></p>
@@ -1696,6 +1710,17 @@ nav a { color: #8fe3d0; text-underline-offset: 4px; white-space: nowrap; }
 
   function dashboard() {
     const m = members[0];
+    listen("logout-btn","click",() => window.demoNavigate("login"));
+    if (!m) {
+      text("status-text","公开演示 · 暂无成员");
+      document.querySelectorAll("main section, main details, #change-pwd-btn, #refresh-btn, #current-user")
+        .forEach(node => { node.hidden = true; });
+      const notice = get("notice");
+      notice.hidden = false;
+      notice.textContent = "尚无示例账号。";
+      notice.append(button("前往管理演示新增成员",() => window.demoNavigate("admin"),"btn secondary"));
+      return;
+    }
     const entries = historyFor(m);
     const days = range => entries.slice(-range);
     function stats() {
@@ -1703,17 +1728,17 @@ nav a { color: #8fe3d0; text-underline-offset: 4px; white-space: nowrap; }
       const percent = Math.min(100, Math.round(used * 100 / (m.limit * 1024)));
       text("status-text","演示数据 · 当前页面内模拟");
       text("current-user",m.label);
-      text("card-quota-val",unit(used));
+      text("card-quota-val",entries.length ? unit(used) : "—");
       get("card-quota-val").append(create("small", " / " + m.limit + " GiB", "quota-limit"));
-      text("quota-percent",percent + "%");
+      text("quota-percent",entries.length ? percent + "%" : "暂无记录");
       get("card-quota-bar").style.width = percent + "%";
       get("quota-meter").setAttribute("aria-valuenow",String(percent));
-      text("card-quota-rem",unit(Math.max(0, m.limit * 1024 - used)));
+      text("card-quota-rem",entries.length ? unit(Math.max(0, m.limit * 1024 - used)) : "—");
       const next = new Date(Date.UTC(beijing.getUTCFullYear(), beijing.getUTCMonth()+1, 1));
       text("next-reset","每月重置，下次 " + dateKey(next));
       for (const [id, day] of [["today",entries.at(-1)], ["yesterday",entries.at(-2)]]) {
-        text("card-" + id + "-val",unit(day.total));
-        text("card-" + id + "-detail","上传 " + unit(day.up) + " · 下载 " + unit(day.down));
+        text("card-" + id + "-val",day ? unit(day.total) : "—");
+        text("card-" + id + "-detail",day ? "上传 " + unit(day.up) + " · 下载 " + unit(day.down) : "暂无记录");
       }
       text("card-expiry-val",m.expires);
       const remaining = Math.round((Date.parse(m.expires) - Date.parse(date(0))) / 86400000);
@@ -1723,6 +1748,12 @@ nav a { color: #8fe3d0; text-underline-offset: 4px; white-space: nowrap; }
     }
     function chart(range) {
       const series = days(range);
+      if (!series.length) {
+        text("chart-range-text","该示例成员暂无用量记录。");
+        document.querySelectorAll(".chart-controls, .chart-bars, .chart-axis, .daily-panel")
+          .forEach(node => { node.hidden = true; });
+        return;
+      }
       const peak = Math.max(...series.map(v => v.total));
       const bars = get("chart-bars");
       bars.replaceChildren();
@@ -1812,7 +1843,6 @@ nav a { color: #8fe3d0; text-underline-offset: 4px; white-space: nowrap; }
       announce("已生成演示 YAML。");
     });
     listen("refresh-btn","click",() => { stats(); announce("示例用量已刷新。"); });
-    listen("logout-btn","click",() => window.demoNavigate("login"));
     const dialog = get("pwd-dialog");
     listen("change-pwd-btn","click",() => {
       ["pwd-old","pwd-new","pwd-confirm"].forEach(id => { get(id).readOnly = true; get(id).value = "DEMO"; });
@@ -1837,15 +1867,18 @@ nav a { color: #8fe3d0; text-underline-offset: 4px; white-space: nowrap; }
       wrap.append(field); get("fields").append(wrap);
       return field;
     }
-    function edit(title, description, build) {
+    function edit(title, description, build, deleting = false) {
       text("edit-title",title);
       text("edit-description",description);
       text("edit-error","");
       get("fields").replaceChildren();
       get("form-buttons").hidden = false;
       get("result-buttons").hidden = true;
+      text("submit",deleting ? "确认删除" : "确认");
+      get("submit").className = deleting ? "confirm-delete" : "primary";
       confirmAction = build();
       modal.showModal();
+      if (deleting) get("cancel").focus();
     }
     function log(m,action) {
       logs.unshift({when:new Date().toLocaleString("zh-CN",{hour12:false}),who:"演示管理员",member:m.label,action,status:"完成"});
@@ -1871,6 +1904,17 @@ nav a { color: #8fe3d0; text-underline-offset: 4px; white-space: nowrap; }
       m[key] = !m[key];
       log(m,(m[key] ? "启用" : "停用") + (key === "proxy" ? "示例代理" : "示例网页"));
     }
+    function deleteMember(m) {
+      edit("删除示例账号「" + m.label + "」？",
+        "确认后将移除该成员及其示例用量。仅影响本次演示，正式账号不受影响。", () => () => {
+          const index = members.indexOf(m);
+          if (index !== -1) {
+            members.splice(index,1);
+            log(m,"删除示例账号");
+          }
+          return true;
+        }, true);
+    }
     function renderHistory() {
       const from = get("history-start").value, to = get("history-end").value;
       const id = get("history-user").value;
@@ -1893,17 +1937,26 @@ nav a { color: #8fe3d0; text-underline-offset: 4px; white-space: nowrap; }
       }));
       const currentFilter = get("history-user").value;
       get("history-user").replaceChildren(new Option("全部成员",""),...members.map(m => new Option(m.label,String(m.id))));
-      get("history-user").value = currentFilter || "";
+      get("history-user").value = members.some(m => String(m.id) === currentFilter) ? currentFilter : "";
       const rows = members.map(m => {
         const entries = historyFor(m), actions = create("div",undefined,"buttons");
+        const account = create("div",m.label);
+        const remove = button("删除示例账号",()=>deleteMember(m),"delete-member");
+        remove.setAttribute("aria-label","删除示例账号 " + m.label);
+        account.append(remove);
         actions.append(button("编辑",()=>configure(m,false),"link-button"),
           button(m.proxy ? "停代理":"启代理",()=>flip(m,"proxy"),"link-button"),
           button(m.web ? "停网页":"启网页",()=>flip(m,"web"),"link-button"));
-        return row([m.label, (m.proxy ? "启用" : "停用") + " / " + (m.web ? "启用" : "停用"),
-          unit(total(monthEntries(entries))) + " / " + m.limit + " GiB",
-          unit(total(entries.filter(v=>v.date===date(0)))) + " / " + unit(total(entries.filter(v=>v.date===date(-1)))),
-          m.expires,actions]);
+        const used = entries.length ? unit(total(monthEntries(entries))) : "—";
+        const recent = entries.length ? unit(entries.at(-1).total) + " / " + unit(entries.at(-2).total) : "暂无记录";
+        return row([account, (m.proxy ? "启用" : "停用") + " / " + (m.web ? "启用" : "停用"),
+          used + " / " + m.limit + " GiB",recent,m.expires,actions]);
       });
+      if (!rows.length) {
+        const empty = row(["暂无示例账号。点击上方「新增成员」即可继续演示。"]);
+        empty.firstElementChild.colSpan = 6;
+        rows.push(empty);
+      }
       get("members").replaceChildren(...rows);
       get("logs").replaceChildren(...logs.map(v => row([v.when,v.who,v.member,v.action,v.status])));
       text("sample","本月全部成员 · Xray 合计 " + unit(total(monthEntries(all))) + " · 北京时间 · 合成示例");
@@ -1922,7 +1975,10 @@ nav a { color: #8fe3d0; text-underline-offset: 4px; white-space: nowrap; }
       return () => { announce("已演示改密流程。"); return true; };
     }));
     listen("cancel","click",() => modal.close());
-    form.addEventListener("submit",e => { e.preventDefault(); if (confirmAction && confirmAction()) modal.close(); });
+    form.addEventListener("submit",e => {
+      e.preventDefault();
+      if (modal.open && confirmAction && confirmAction()) modal.close();
+    });
   }
 
   window.initDemoView = view => {

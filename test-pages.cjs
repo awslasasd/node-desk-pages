@@ -98,3 +98,73 @@ test("five REALITY choices share one daily Xray counter per member, including th
     }
   }
 });
+
+test("deleting demo members requires confirmation and handles an empty or rebuilt roster", () => {
+  // Exercise the page's event handlers with a tiny in-memory DOM, offline.
+  class Element {
+    constructor(id) { this.id = id; this.children = []; this.events = {}; this.style = {}; }
+    get firstElementChild() { return this.children[0]; }
+    append(...values) { this.children.push(...values); }
+    replaceChildren(...values) { this.children = values; }
+    setAttribute(name,value) { this[name] = value; }
+    removeAttribute(name) { delete this[name]; }
+    addEventListener(name,fn) { this.events[name] = fn; }
+    click() { this.events.click(); }
+    showModal() { this.open = true; }
+    close() { this.open = false; }
+    checkValidity() { return true; }
+    focus() { this.focused = true; }
+  }
+  const html = page("index.html");
+  const script = inline(html);
+  const window = {};
+  const nodes = new Map();
+  const get = id => nodes.get(id);
+  const document = {
+    documentElement:{dataset:{}},getElementById:get,
+    createElement:() => new Element(),querySelectorAll:() => []
+  };
+  runInNewContext(script.slice(0,script.indexOf("})();")+5),{
+    window, document, Node:Element, Option:Element
+  });
+  const mount = view => {
+    nodes.clear();
+    const template = html.split('id="view-' + view + '"')[1].split("</template>")[0];
+    for (const [, id] of template.matchAll(/\bid="([^"]+)"/g)) nodes.set(id,new Element(id));
+    window.initDemoView(view);
+  };
+  const submit = () => get("edit-form").events.submit({preventDefault() {}});
+  const account = index => get("members").children[index].firstElementChild.firstElementChild;
+  mount("admin");
+  get("history-user").value = "1";
+  const remove = account(0).firstElementChild;
+  assert.equal(remove.textContent,"删除示例账号");
+  remove.click();
+  assert.ok(get("editor").open && get("cancel").focused);
+  assert.match(get("edit-title").textContent,/演示成员 A/);
+  assert.match(get("edit-description").textContent,/仅影响本次演示/);
+  assert.equal(get("submit").textContent,"确认删除");
+  get("cancel").click();
+  submit(); // A closed dialog cannot authorize deletion.
+  assert.equal(get("members").children.length,2);
+  remove.click();
+  submit();
+  assert.equal(get("members").children.length,1);
+  assert.equal(account(0).textContent,"演示成员 B");
+  assert.equal(get("history-user").value,"");
+  assert.equal(get("history").children.length,30);
+  account(0).firstElementChild.click();
+  submit();
+  assert.match(get("members").firstElementChild.firstElementChild.textContent,/暂无示例账号/);
+  mount("dashboard");
+  assert.match(get("notice").textContent,/尚无示例账号/);
+  mount("admin");
+  get("create-member").click();
+  assert.equal(get("submit").textContent,"确认");
+  submit();
+  assert.equal(account(0).textContent,"演示成员 3");
+  mount("dashboard");
+  assert.equal(get("current-user").textContent,"演示成员 3");
+  assert.equal(get("card-today-val").textContent,"—");
+  assert.match(get("chart-range-text").textContent,/暂无用量记录/);
+});
