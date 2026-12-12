@@ -23,7 +23,7 @@ label{display:block;color:var(--ink);font-size:.84rem;font-weight:650;margin:0 0
 <header><div class="bar"><div class="brand"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i></span>节点工作台</div><span class="local">当前仅在浏览器中处理</span></div></header>
 <main>
 <h1>整理个人节点配置</h1>
-<p class="intro">正式面板的个人订阅包含 REALITY TCP 和 REALITY gRPC 两条线路。<a href="https://node-desk.onrender.com/">登录正式面板 ↗</a> 领取订阅并查看合计用量，或在本机<a href="#bundle">合并已有的节点链接</a>。</p>
+<p class="intro">正式面板提供同一台 VPS 的 5 条 REALITY 线路，包括 TCP、gRPC 和三种 XHTTP 模式（stream-one、stream-up、packet-up）。<a href="https://node-desk.onrender.com/">登录正式面板 ↗</a> 领取订阅并查看合计用量，或在本机<a href="#bundle">合并已有的节点链接</a>。</p>
 <div class="columns">
 <section class="card" aria-labelledby="settings"><div class="card-title"><h2 id="settings">REALITY TCP（Vision）</h2><button type="button" class="link-button" id="toggle-import" aria-expanded="false" aria-controls="importer">导入 TCP 链接</button></div>
 <div class="importer" id="importer" hidden><label for="uri-in">粘贴已有的 VLESS 链接</label><textarea class="mono" id="uri-in" rows="3" autocomplete="off" spellcheck="false" placeholder="vless://…"></textarea><button type="button" class="btn" id="import">从链接填写</button><p role="status" id="import-status" class="notice"></p></div>
@@ -49,9 +49,9 @@ label{display:block;color:var(--ink);font-size:.84rem;font-weight:650;margin:0 0
 </div>
 <section id="bundle" class="card bundle" aria-labelledby="bundle-title">
   <h2 id="bundle-title">合并多条节点链接</h2>
-  <p class="sub">请只放入同一成员的链接。可直接粘贴两条 VLESS REALITY 链接（TCP 和 gRPC），也支持其他 VLESS 和 Hysteria 2 链接。每行一条，最多 16 条。</p>
+  <p class="sub">请只放入同一成员的链接。可直接粘贴 TCP、gRPC 和 XHTTP 链接，也支持其他 VLESS 和 Hysteria 2 链接。每行一条，最多 16 条。</p>
   <label for="bundle-links">个人节点列表</label>
-  <textarea id="bundle-links" rows="5" class="mono" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="vless://…#TCP&#10;vless://…#gRPC"></textarea>
+  <textarea id="bundle-links" rows="5" class="mono" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="vless://…#TCP&#10;vless://…#gRPC&#10;vless://…#XHTTP-stream-one&#10;vless://…#XHTTP-stream-up&#10;vless://…#XHTTP-packet-up"></textarea>
   <div class="actions">
     <button class="btn primary" type="button" id="copy-bundle">复制全部链接</button>
     <button class="btn" type="button" id="download-bundle">下载 Base64 订阅</button>

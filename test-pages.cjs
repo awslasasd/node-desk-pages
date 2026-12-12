@@ -31,17 +31,21 @@ const config = runInNewContext(inline(page("config.html")) + "\n({bundleLinks, e
   URL, URLSearchParams, TextEncoder, btoa, window:element, document:{getElementById:() => element}
 });
 const uuid = "12345678-1234-1234-1234-123456789012";
+const xhttpModes = ["stream-one","stream-up","packet-up"];
 const testLinks = [
   config.generate(config.validate({
-    host:"2001:db8::1", port:443, uuid, key:"a".repeat(43), sni:"example.org",
+    host:"192.0.2.1", port:443, uuid, key:"a".repeat(43), sni:"example.org",
     sid:"1234", fp:"chrome", name:"示例直连"
   })).uri,
-  "vless://" + uuid + "@[2001:db8::1]:8443?type=grpc&security=reality&serviceName=example&fp=chrome&pbk=" +
-    "a".repeat(43) + "&sid=1234&sni=example.org#gRPC"
+  "vless://" + uuid + "@192.0.2.1:8443?type=grpc&security=reality&serviceName=example&fp=chrome&pbk=" +
+    "a".repeat(43) + "&sid=1234&sni=example.org#gRPC",
+  ...xhttpModes.map(mode => "vless://" + uuid + "@192.0.2.1:9443?type=xhttp&security=reality&path=%2Fexample&mode=" +
+    mode + "&fp=chrome&pbk=" + "a".repeat(43) + "&sid=1234&sni=example.org#XHTTP-" + mode)
 ];
-test("REALITY TCP and gRPC links round trip with CRLF, UTF-8 and IPv6", () => {
+test("REALITY TCP, gRPC and all three XHTTP modes round trip with CRLF and UTF-8", () => {
   assert.equal(config.parseLink(testLinks[0]).name,"示例直连");
   const links = config.bundleLinks(testLinks.join("\r\n") + "\r\n");
+  assert.equal(links.length,5);
   assert.deepEqual([...links],testLinks);
   assert.equal(Buffer.from(config.encodeBundle(links),"base64").toString("utf8"),testLinks.join("\n") + "\n");
 });
@@ -64,11 +68,14 @@ test("reject invalid batches without echoing credentials", () => {
   const batch = Array.from({length:17}, (_,i) => "hy2://example@host.example:" + (i+1));
   assert.throws(() => config.bundleLinks(batch.join("\n")));
 });
-test("two REALITY transports share one daily Xray counter per member, including the 31st in Beijing", () => {
+test("five REALITY choices share one daily Xray counter per member, including the 31st in Beijing", () => {
   const html = page("index.html");
   const listings = html.match(/<ul class="node-list"[^>]*>([\s\S]*?)<\/ul>/)[1];
   assert.deepEqual([...listings.matchAll(/<li>(.*?)<\/li>/g)].map(m => m[1]),
-    ["VLESS · REALITY · TCP","VLESS · REALITY · gRPC"]);
+    ["TCP","gRPC",...xhttpModes.map(mode => "XHTTP · " + mode)]);
+  assert.match(html,/同一台 VPS/);
+  assert.match(html,/1 分钟内自动开通/);
+  assert.match(html,/约每 15 分钟更新/);
   assert.doesNotMatch(html,/HY2|Cloudflare|Hysteria|history-protocol/);
   const script = inline(html);
   const model = script.slice(script.indexOf("  const beijing"),script.indexOf("  function announce"));

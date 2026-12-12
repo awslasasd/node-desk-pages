@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7HCti1VGKav+z33ofL3BcHZJHbX38wENBlELk+rEbq8='; style-src 'sha256-oLpFK6lu26GOvU1RSeM+bQ8XxA0IKqBjZZBuL1GG5ug=' 'sha256-3shejq5dwQOj6Ll6JTg7oMhoazZWbQQubiWS1SefpTI=' 'sha256-WLE9Ur+efBgFoErSHQj3Qay54d11gRArAXx72fWmffQ='; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-THIFm7dw6iXcJojZ7WM2be8PqQUq+iZrQHQ6F5XijPM='; style-src 'sha256-oLpFK6lu26GOvU1RSeM+bQ8XxA0IKqBjZZBuL1GG5ug=' 'sha256-3shejq5dwQOj6Ll6JTg7oMhoazZWbQQubiWS1SefpTI=' 'sha256-WLE9Ur+efBgFoErSHQj3Qay54d11gRArAXx72fWmffQ='; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
 <title>个人 VPS · 正式面板与演示</title>
 <style id="css-login" media="all">
 @charset "UTF-8";
@@ -1281,7 +1281,7 @@ nav a { color: #8fe3d0; text-underline-offset: 4px; white-space: nowrap; }
     <main class="login-panel" aria-labelledby="login-title">
       <header>
         <h1 id="login-title">个人 VPS</h1>
-        <p class="intro">登录后领取个人订阅，查看所有节点的合计用量。</p>
+        <p class="intro">一份个人订阅，5 条线路可选。<br>新成员通常在 1 分钟内自动开通，用量约每 15 分钟更新。</p>
         <a class="submit panel-link" href="https://node-desk.onrender.com/">登录正式面板 ↗</a>
       </header>
       <form id="login-form">
@@ -1319,12 +1319,15 @@ nav a { color: #8fe3d0; text-underline-offset: 4px; white-space: nowrap; }
       <p id="notice" class="notice" role="status" hidden></p>
       <section class="panel subscription" aria-labelledby="subscription-title">
         <div class="subscription-intro">
-          <h2 id="subscription-title">个人订阅 · 2 个示例节点</h2>
-          <ul class="node-list" aria-label="示例节点列表">
-            <li>VLESS · REALITY · TCP</li>
-            <li>VLESS · REALITY · gRPC</li>
+          <h2 id="subscription-title">个人订阅 · 5 条示例线路</h2>
+          <ul class="node-list" aria-label="VLESS REALITY 线路">
+            <li>TCP</li>
+            <li>gRPC</li>
+            <li>XHTTP · stream-one</li>
+            <li>XHTTP · stream-up</li>
+            <li>XHTTP · packet-up</li>
           </ul>
-          <p class="muted">在客户端切换节点，共享同一份额度。下方订阅仅供演示，无法连接。</p>
+          <p class="muted">5 条线路使用同一台 VPS，共享个人额度。若客户端不支持 XHTTP，可选 TCP 或 gRPC。下方订阅仅供演示，无法连接。</p>
         </div>
         <div class="subscription-body">
           <div class="subscription-step">
@@ -1517,7 +1520,7 @@ nav a { color: #8fe3d0; text-underline-offset: 4px; white-space: nowrap; }
         <div class="heading">
           <h2>成员</h2>
           <span class="muted"
-            >每人 2 个示例节点 · 用量按账号汇总</span
+            >每人 5 条示例线路 · 用量按账号汇总</span
           >
         </div>
         <div class="scroll">
@@ -1537,9 +1540,9 @@ nav a { color: #8fe3d0; text-underline-offset: 4px; white-space: nowrap; }
         </div>
       </section>
       <details class="panel">
-        <summary>双线路用量如何统计</summary>
+        <summary>切换线路后如何统计用量</summary>
         <p>
-          每个账号的 REALITY TCP 和 REALITY gRPC 线路共用一份 Xray 计数。每日用量为该账号的上传和下载之和，切换线路不会重复计费。
+          每个账号的 TCP、gRPC 和三种 XHTTP 模式共用一份 Xray 计数。每日用量为该账号的上传和下载之和，切换线路不会重复计算。
         </p>
         <p id="sample" class="muted"></p>
       </details>
@@ -1716,7 +1719,7 @@ nav a { color: #8fe3d0; text-underline-offset: 4px; white-space: nowrap; }
       const remaining = Math.round((Date.parse(m.expires) - Date.parse(date(0))) / 86400000);
       text("expiry-countdown",remaining >= 0 ? "剩余 " + remaining + " 天" : "已到期");
       text("expiry-note","示例账号截止日期");
-      text("usage-note","示例按北京时间统计。TCP 与 gRPC 共用同一账号的 Xray 计数，每日用量为上传与下载之和。");
+      text("usage-note","5 条线路按账号合并，每日用量为北京时间当天的上传与下载之和。正式面板约每 15 分钟更新一次，当前为示例数据。");
     }
     function chart(range) {
       const series = days(range);
@@ -1850,7 +1853,9 @@ nav a { color: #8fe3d0; text-underline-offset: 4px; white-space: nowrap; }
       announce(action + " · 示例已更新");
     }
     function configure(m,adding) {
-      edit(adding ? "新增成员" : "编辑成员","所有变更仅保存在当前页面。示例成员名称自动生成。",() => {
+      edit(adding ? "新增成员" : "编辑成员", adding
+        ? "此处仅创建示例成员。正式面板通常在 1 分钟内为新成员自动开通 5 条线路。"
+        : "所有变更仅保存在当前页面。示例成员名称自动生成。",() => {
         input("账号","text",m.label,{readOnly:true});
         const quota = input("每月额度（GiB）","number",m.limit,{min:1,max:10000,step:1,required:true});
         const expiry = input("截止日期","date",m.expires,{required:true});
@@ -1902,7 +1907,7 @@ nav a { color: #8fe3d0; text-underline-offset: 4px; white-space: nowrap; }
       get("members").replaceChildren(...rows);
       get("logs").replaceChildren(...logs.map(v => row([v.when,v.who,v.member,v.action,v.status])));
       text("sample","本月全部成员 · Xray 合计 " + unit(total(monthEntries(all))) + " · 北京时间 · 合成示例");
-      text("usage-note","演示数据 · 本页操作只影响本次查看。");
+      text("usage-note","以下为示例数据。正式面板通常在 1 分钟内为新成员自动开通线路，用量约每 15 分钟更新。");
       renderHistory();
     }
     get("usage-note").hidden = false;
