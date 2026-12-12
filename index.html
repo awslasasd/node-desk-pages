@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7ggyIXnCL3oq+TtfJmX0sxtwzB6g1ZKngQixK1BFLMQ='; style-src 'sha256-NFUtZWyr9E0vEZa3ao+qBIpz1C4V5KPAAZmP3OVPV2g=' 'sha256-+VwViPNAKKK7cX7e/26PK9gIQo2+oe30RA35QYGN5Hs=' 'sha256-nR44U7AwkzZpBc6+ACyF+zFbZe4BvWWHMwN+v/1IgTU='; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
-<title>登录 · 个人 VPS</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7HCti1VGKav+z33ofL3BcHZJHbX38wENBlELk+rEbq8='; style-src 'sha256-oLpFK6lu26GOvU1RSeM+bQ8XxA0IKqBjZZBuL1GG5ug=' 'sha256-3shejq5dwQOj6Ll6JTg7oMhoazZWbQQubiWS1SefpTI=' 'sha256-WLE9Ur+efBgFoErSHQj3Qay54d11gRArAXx72fWmffQ='; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
+<title>个人 VPS · 正式面板与演示</title>
 <style id="css-login" media="all">
 @charset "UTF-8";
 :root {
@@ -82,15 +82,10 @@ input:-webkit-autofill {
   -webkit-box-shadow: 0 0 0 1000px var(--field) inset;
   caret-color: var(--text);
 }
-.password-wrap { position: relative; }
-.password-wrap input { padding-right: 60px; }
-#show-password {
-  position: absolute; right: 5px; top: 5px;
-  min-width: 46px; height: 36px; padding: 0 8px;
-  border: 0; border-radius: 3px; background: transparent;
-  color: var(--muted); font-size: 12px;
-}
-#show-password:hover { color: var(--text); }
+.panel-link { display: block; text-align: center; text-decoration: none; }
+.support a { display: inline-block; margin-top: 12px; color: var(--text); text-underline-offset: 4px; }
+#login-form { border-top: 1px solid var(--border); padding-top: 24px; }
+#submit { background: var(--field); color: var(--text); border-color: var(--border); margin-top: 12px; }
 .submit {
   width: 100%; min-height: 45px; margin-top: 28px; padding: 11px 16px;
   border: 1px solid transparent; border-radius: 5px;
@@ -300,6 +295,22 @@ header {
   gap: 0 28px;
   align-items: start;
 }
+.node-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0;
+  padding: 0;
+}
+.node-list li {
+  background: #183b40;
+  color: #92e6d6;
+  font-size: 12px;
+  border-radius: 6px;
+  padding: 5px 9px;
+}
+.header-actions { flex-wrap: wrap; justify-content: flex-end; }
 .subscription-step {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -1180,10 +1191,7 @@ textarea {
   color: #f3aa93;
   font-size: 13px;
 }
-#protocols {
-  display: flex;
-  gap: 24px;
-}
+nav a { color: #8fe3d0; text-underline-offset: 4px; white-space: nowrap; }
 @media (max-width: 800px) {
   main {
     padding: 18px 15px;
@@ -1256,8 +1264,8 @@ textarea {
 </head>
 <body>
 <div id="screen"></div>
-<noscript>请启用 JavaScript 以查看公开演示面板。</noscript>
-<template id="view-login" data-title="登录 · 个人 VPS">
+<noscript><a href="https://node-desk.onrender.com/">登录正式面板</a>。请启用 JavaScript 以查看公开演示。</noscript>
+<template id="view-login" data-title="个人 VPS · 正式面板与演示">
 <button
       class="theme-toggle"
       id="theme"
@@ -1273,28 +1281,19 @@ textarea {
     <main class="login-panel" aria-labelledby="login-title">
       <header>
         <h1 id="login-title">个人 VPS</h1>
-        <p class="intro">选择演示账号，查看订阅、额度与剩余流量。</p>
+        <p class="intro">登录后领取个人订阅，查看所有节点的合计用量。</p>
+        <a class="submit panel-link" href="https://node-desk.onrender.com/">登录正式面板 ↗</a>
       </header>
       <form id="login-form">
         <div class="field">
-          <label for="username">账号</label>
+          <label for="username">选择演示身份</label>
           <select id="username" aria-label="演示账号"><option value="dashboard">成员演示</option><option value="admin">管理员演示</option></select>
         </div>
-        <div class="field">
-          <label for="password">密码</label>
-          <div class="password-wrap">
-            <input id="password" type="password" readonly autocomplete="off" placeholder="演示模式，无需填写" />
-            <button id="show-password" type="button" aria-label="显示密码">
-              显示
-            </button>
-          </div>
-        </div>
-        <p class="form-error" id="error" role="alert" hidden></p>
         <button class="submit" type="submit" id="submit">
           进入成员演示
         </button>
       </form>
-      <p class="support">公开演示 · 所有账号和用量均为虚构示例</p>
+      <p class="support">公开演示 · 所有账号和用量均为虚构示例<br><a href="config.html">在本机整理节点链接 →</a></p>
     </main>
 </template>
 <template id="view-dashboard" data-title="个人 VPS">
@@ -1308,6 +1307,7 @@ textarea {
           </div>
         </div>
         <div class="header-actions">
+          <a class="btn primary" href="https://node-desk.onrender.com/">登录正式面板 ↗</a>
           <span id="current-user" class="muted">—</span
           ><button class="btn secondary" id="change-pwd-btn" type="button">
             修改密码</button
@@ -1319,7 +1319,12 @@ textarea {
       <p id="notice" class="notice" role="status" hidden></p>
       <section class="panel subscription" aria-labelledby="subscription-title">
         <div class="subscription-intro">
-          <h2 id="subscription-title">配置与订阅</h2>
+          <h2 id="subscription-title">个人订阅 · 2 个示例节点</h2>
+          <ul class="node-list" aria-label="示例节点列表">
+            <li>VLESS · REALITY · TCP</li>
+            <li>VLESS · REALITY · gRPC</li>
+          </ul>
+          <p class="muted">在客户端切换节点，共享同一份额度。下方订阅仅供演示，无法连接。</p>
         </div>
         <div class="subscription-body">
           <div class="subscription-step">
@@ -1384,14 +1389,14 @@ textarea {
             <h2>今日（0 点起）</h2>
           </div>
           <div class="card-value" id="card-today-val">—</div>
-          <p class="card-foot">实际 <strong id="card-today-actual">—</strong></p>
+          <p class="card-foot" id="card-today-detail">—</p>
         </article>
         <article class="card">
           <div class="card-head">
             <h2>昨日</h2>
           </div>
           <div class="card-value" id="card-yesterday-val">—</div>
-          <p class="card-foot">实际 <strong id="card-yesterday-actual">—</strong></p>
+          <p class="card-foot" id="card-yesterday-detail">—</p>
         </article>
         <article class="card expiry-card">
           <div class="card-head">
@@ -1439,8 +1444,7 @@ textarea {
                 <th scope="col">日期</th>
                 <th scope="col">上传</th>
                 <th scope="col">下载</th>
-                <th scope="col">实际用量</th>
-                <th scope="col">额度用量</th>
+                <th scope="col">合计</th>
               </tr>
             </thead>
             <tbody id="daily-tbody"></tbody>
@@ -1499,6 +1503,7 @@ textarea {
           <h1>账户管理</h1>
         </div>
         <nav>
+          <a href="https://node-desk.onrender.com/">登录正式面板 ↗</a>
           <button id="create-member">新增成员</button>
           <button id="refresh">刷新</button
           ><button id="self-password">修改密码</button
@@ -1512,7 +1517,7 @@ textarea {
         <div class="heading">
           <h2>成员</h2>
           <span class="muted"
-            >代理与网页登录独立管理</span
+            >每人 2 个示例节点 · 用量按账号汇总</span
           >
         </div>
         <div class="scroll">
@@ -1532,11 +1537,10 @@ textarea {
         </div>
       </section>
       <details class="panel">
-        <summary>统计口径与协议计数</summary>
+        <summary>双线路用量如何统计</summary>
         <p>
-          按协议展示虚构的日用量与本期汇总。可在下方按成员、协议或日期筛选示例记录。
+          每个账号的 REALITY TCP 和 REALITY gRPC 线路共用一份 Xray 计数。每日用量为该账号的上传和下载之和，切换线路不会重复计费。
         </p>
-        <div id="protocols"></div>
         <p id="sample" class="muted"></p>
       </details>
       <details class="panel">
@@ -1545,12 +1549,6 @@ textarea {
           <label
             >成员<select id="history-user">
               <option value="">全部成员</option>
-            </select></label
-          ><label
-            >协议<select id="history-protocol">
-              <option value="">全部协议</option>
-              <option value="xray">Xray</option>
-              <option value="hy2">HY2</option>
             </select></label
           ><label>开始<input type="date" id="history-start" /></label
           ><label>结束<input type="date" id="history-end" /></label>
@@ -1562,11 +1560,9 @@ textarea {
               <tr>
                 <th>日期</th>
                 <th>账号</th>
-                <th>协议</th>
                 <th>上传</th>
                 <th>下载</th>
-                <th>实际用量</th>
-                <th>额度用量</th>
+                <th>合计</th>
               </tr>
             </thead>
             <tbody id="history"></tbody>
@@ -1638,14 +1634,9 @@ textarea {
     }
     return tr;
   };
-  const date = offset => {
-    const day = new Date();
-    day.setDate(day.getDate() + offset);
-    return dateKey(day);
-  };
-  function dateKey(day) {
-    return [day.getFullYear(), String(day.getMonth()+1).padStart(2,"0"), String(day.getDate()).padStart(2,"0")].join("-");
-  }
+  const beijing = new Date(Date.now() + 8 * 3600000);
+  const dateKey = day => day.toISOString().slice(0,10);
+  const date = offset => dateKey(new Date(beijing.getTime() + offset * 86400000));
   const unit = mb => mb >= 1024 ? (mb / 1024).toFixed(2) + " GiB" : mb.toFixed(0) + " MiB";
   const members = [
     {id: 1, label: "演示成员 A", limit: 50, proxy: true, web: true, expires: date(32)},
@@ -1658,10 +1649,11 @@ textarea {
 
   function historyFor(m) {
     if (m.id > 2) return [];
-    return Array.from({length: 30}, (_, i) => {
+    // Include the first day of a 31-day month even when the chart shows the last 30 days.
+    return Array.from({length:31}, (_, i) => {
       const up = (i * 37 + m.id * 19) % 137 + 9;
       const down = (i * i * 11 + m.id * 59) % 489 + 37;
-      return {date: date(i - 29), label: m.label, protocol: i % 4 === 0 ? "HY2" : "Xray", up, down, total: up + down};
+      return {date: date(i - 30), label: m.label, up, down, total: up + down};
     });
   }
   const total = entries => entries.reduce((sum, v) => sum + v.total, 0);
@@ -1693,13 +1685,6 @@ textarea {
       document.documentElement.dataset.theme = theme;
       setThemeLabel();
     });
-    listen("show-password", "click", () => {
-      const pw = get("password");
-      const show = pw.type === "password";
-      pw.type = show ? "text" : "password";
-      get("show-password").setAttribute("aria-pressed", String(show));
-      get("show-password").setAttribute("aria-label", show ? "隐藏示例密码" : "显示示例密码");
-    });
     listen("login-form","submit", e => {
       e.preventDefault();
       window.demoNavigate(picker.value === "admin" ? "admin" : "dashboard");
@@ -1721,19 +1706,17 @@ textarea {
       get("card-quota-bar").style.width = percent + "%";
       get("quota-meter").setAttribute("aria-valuenow",String(percent));
       text("card-quota-rem",unit(Math.max(0, m.limit * 1024 - used)));
-      const next = new Date();
-      next.setDate(1);
-      next.setMonth(next.getMonth()+1);
+      const next = new Date(Date.UTC(beijing.getUTCFullYear(), beijing.getUTCMonth()+1, 1));
       text("next-reset","每月重置，下次 " + dateKey(next));
-      text("card-today-val",unit(entries[29].total));
-      text("card-today-actual",unit(entries[29].total));
-      text("card-yesterday-val",unit(entries[28].total));
-      text("card-yesterday-actual",unit(entries[28].total));
+      for (const [id, day] of [["today",entries.at(-1)], ["yesterday",entries.at(-2)]]) {
+        text("card-" + id + "-val",unit(day.total));
+        text("card-" + id + "-detail","上传 " + unit(day.up) + " · 下载 " + unit(day.down));
+      }
       text("card-expiry-val",m.expires);
       const remaining = Math.round((Date.parse(m.expires) - Date.parse(date(0))) / 86400000);
       text("expiry-countdown",remaining >= 0 ? "剩余 " + remaining + " 天" : "已到期");
       text("expiry-note","示例账号截止日期");
-      text("usage-note","图表根据示例数值生成。所有单位均按 1024 进位。");
+      text("usage-note","示例按北京时间统计。TCP 与 gRPC 共用同一账号的 Xray 计数，每日用量为上传与下载之和。");
     }
     function chart(range) {
       const series = days(range);
@@ -1781,7 +1764,7 @@ textarea {
     document.querySelectorAll("button[data-range]").forEach(b => {
       b.addEventListener("click",() => chart(Number(b.dataset.range)));
     });
-    get("daily-tbody").replaceChildren(...[...entries].reverse().map(v => row([v.date,unit(v.up),unit(v.down),unit(v.total),unit(v.total)])));
+    get("daily-tbody").replaceChildren(...days(30).reverse().map(v => row([v.date,unit(v.up),unit(v.down),unit(v.total)])));
     const clients = [
       ["Clash Verge Rev","Windows、macOS、Linux"],["FlClash","Windows、macOS、Linux、Android"]
     ];
@@ -1886,16 +1869,14 @@ textarea {
     function renderHistory() {
       const from = get("history-start").value, to = get("history-end").value;
       const id = get("history-user").value;
-      const p = get("history-protocol");
-      const protocol = p.selectedIndex > 0 ? p.options[p.selectedIndex].textContent.trim().toLowerCase() : "";
       const points = members.filter(m => !id || m.id === Number(id)).flatMap(historyFor).filter(v =>
-        (!from || v.date >= from) && (!to || v.date <= to) && (!protocol || protocol === v.protocol.toLowerCase())
+        v.date >= date(-29) && (!from || v.date >= from) && (!to || v.date <= to)
       ).sort((a,b) => b.date.localeCompare(a.date));
       text("history-total", from && to && from > to ? "开始日期应早于结束日期。" : "共 " + points.length + " 条 · 合计 " + unit(total(points)));
-      const rows = points.map(v => row([v.date,v.label,v.protocol,unit(v.up),unit(v.down),unit(v.total),unit(v.total)]));
+      const rows = points.map(v => row([v.date,v.label,unit(v.up),unit(v.down),unit(v.total)]));
       if (!rows.length) {
         const tr = row(["此筛选条件下没有示例记录。"]);
-        tr.firstElementChild.colSpan = 7; rows.push(tr);
+        tr.firstElementChild.colSpan = 5; rows.push(tr);
       }
       get("history").replaceChildren(...rows);
     }
@@ -1920,15 +1901,14 @@ textarea {
       });
       get("members").replaceChildren(...rows);
       get("logs").replaceChildren(...logs.map(v => row([v.when,v.who,v.member,v.action,v.status])));
-      text("protocols",["Xray","HY2"].map(p=>p+" · "+unit(total(all.filter(v=>v.protocol===p)))).join("　"));
-      text("sample","最近 30 天 · 合成示例");
+      text("sample","本月全部成员 · Xray 合计 " + unit(total(monthEntries(all))) + " · 北京时间 · 合成示例");
       text("usage-note","演示数据 · 本页操作只影响本次查看。");
       renderHistory();
     }
     get("usage-note").hidden = false;
     text("notice","已载入演示成员。");
     refresh();
-    ["history-start","history-end","history-user","history-protocol"].forEach(id => listen(id,"change",renderHistory));
+    ["history-start","history-end","history-user"].forEach(id => listen(id,"change",renderHistory));
     listen("refresh","click",() => { refresh(); announce("示例列表已刷新。"); });
     listen("create-member","click",() => configure({id:sequence,label:"演示成员 " + sequence,limit:20,proxy:true,web:true,expires:date(30)},true));
     listen("logout","click",() => window.demoNavigate("login"));

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WuoYbUupjFiU2YqNyVv5ylJQUuQ1oUsUGPmvzAQN4W0='; style-src 'sha256-nWs0Ov9PCZJk/Hb0XuOc/nZEoA+utmIIz4jks+HbwjU='; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
-<title>节点工作台 · Xray 配置</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7nBUS3JNCpEWme3BhBAZiYjJnCTGl7wfkkJ56lzaM78='; style-src 'sha256-apWFYRY2wJ/GT19fxPedGVhCspTZTtpynYvT3XFgP8g='; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>节点工作台 · 多节点订阅与 Xray 配置</title>
 <style>
 :root {color-scheme:light;--ink:#19332b;--muted:#506359;--green:#215a44;--line:#cfd9cc;--paper:#f5f6ef;--card:#fffefa;font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
 * {box-sizing:border-box} [hidden]{display:none!important} body{margin:0;background:var(--paper);color:var(--ink)} button,input,textarea,select{font:inherit} button{cursor:pointer} button:disabled{opacity:.48;cursor:default} :focus-visible{outline:3px solid #348082;outline-offset:3px}
@@ -14,15 +14,18 @@ main{padding:clamp(2.2rem,5vw,4.7rem) 0 4rem}h1,h2,p{margin:0}h1{font-size:clamp
 label{display:block;color:var(--ink);font-size:.84rem;font-weight:650;margin:0 0 .28rem}input,textarea,select{width:100%;min-width:0;border:1px solid #aebdaf;color:var(--ink);background:white;border-radius:.46rem;min-height:2.7rem;padding:.48rem .65rem;font-size:.94rem}input::placeholder,textarea::placeholder{color:#738078}textarea{resize:vertical;overflow-wrap:anywhere}code,.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}input.mono,textarea.mono{font-size:.85rem}.hint,.sub{color:var(--muted);font-size:.83rem}.hint{margin:.3rem 0 0}.sub{margin:.55rem 0 1rem}.more{border-top:1px solid var(--line);margin:1.1rem 0}.more summary{cursor:pointer;padding:.7rem 0;color:var(--green);font-size:.86rem}.actions{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem}.btn{border:1px solid #a9baac;background:var(--card);color:var(--ink);padding:.52rem .9rem;min-height:2.65rem;font-size:.9rem;font-weight:650;border-radius:.45rem}.btn:hover:not(:disabled){background:#e8efe2}.primary{background:var(--green);border-color:var(--green);color:white}.primary:hover:not(:disabled){background:#174734}.importer{background:#f0f4e9;border:1px solid var(--line);border-radius:.6rem;padding:.9rem;margin-bottom:1.2rem}.importer .btn{margin-top:.4rem}
 .result{position:relative;border-top:4px solid var(--green)}.empty{display:flex;align-items:center;gap:.86rem;padding:1.05rem;background:#eff3e9;border:1px dashed #beccbb;border-radius:.65rem;color:var(--muted);font-size:.88rem}.empty-mark{display:inline-grid;place-items:center;flex:none;width:2rem;height:2rem;border:1px solid #91ae95;border-radius:50%;color:#567c58;font-weight:600}.guide{border-top:1px solid var(--line);margin-top:1.35rem;padding-top:1rem;font-size:.86rem;color:var(--muted)}.guide strong{color:var(--ink)}.guide p+p{margin-top:.55rem}.out{margin-top:.7rem}.notice{font-size:.88rem;margin-top:.7rem;color:#2a6740;word-break:break-word}.notice.error{color:#9d3428}.json-output{max-height:14rem}.footer-note{margin-top:1rem;color:var(--muted);font-size:.8rem}
 @media(max-width:47rem){.columns{grid-template-columns:1fr}.bar,main{width:min(calc(100% - 1.5rem),40rem)}main{padding-top:2rem}.intro{margin-bottom:1.15rem}}@media(max-width:23rem){.grid{grid-template-columns:minmax(0,1fr) 5rem}.pair{grid-template-columns:1fr}.bar{gap:.4rem}.local{font-size:.71rem}}
+.bundle {margin-top:1.15rem}
+.bundle .actions {margin-top:.65rem}
+.intro a {color:var(--green);text-underline-offset:.2em}
 </style>
 </head>
 <body>
 <header><div class="bar"><div class="brand"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i></span>节点工作台</div><span class="local">当前仅在浏览器中处理</span></div></header>
 <main>
-<h1>连接已有的 Xray 节点</h1>
-<p class="intro">填写 VPS 上已有的 VLESS + REALITY（Vision）参数，生成客户端可以导入的链接。</p>
+<h1>整理个人节点配置</h1>
+<p class="intro">正式面板的个人订阅包含 REALITY TCP 和 REALITY gRPC 两条线路。<a href="https://node-desk.onrender.com/">登录正式面板 ↗</a> 领取订阅并查看合计用量，或在本机<a href="#bundle">合并已有的节点链接</a>。</p>
 <div class="columns">
-<section class="card" aria-labelledby="settings"><div class="card-title"><h2 id="settings">节点参数</h2><button type="button" class="link-button" id="toggle-import" aria-expanded="false" aria-controls="importer">已有节点链接？</button></div>
+<section class="card" aria-labelledby="settings"><div class="card-title"><h2 id="settings">REALITY TCP（Vision）</h2><button type="button" class="link-button" id="toggle-import" aria-expanded="false" aria-controls="importer">导入 TCP 链接</button></div>
 <div class="importer" id="importer" hidden><label for="uri-in">粘贴已有的 VLESS 链接</label><textarea class="mono" id="uri-in" rows="3" autocomplete="off" spellcheck="false" placeholder="vless://…"></textarea><button type="button" class="btn" id="import">从链接填写</button><p role="status" id="import-status" class="notice"></p></div>
 <form id="params" autocomplete="off">
 <div class="grid">
@@ -38,12 +41,26 @@ label{display:block;color:var(--ink);font-size:.84rem;font-weight:650;margin:0 0
 </section>
 <section class="card result" id="result" aria-labelledby="result-title"><h2 id="result-title">客户端配置</h2><p class="sub">为使用 Xray 内核的客户端生成。</p>
 <div id="empty" class="empty"><span class="empty-mark" aria-hidden="true">↓</span>填写参数后，节点链接和下载按钮会显示在这里。</div>
-<div id="ready" hidden><div class="actions"><button class="btn primary" type="button" id="copy">复制节点链接</button><button class="btn" type="button" id="download">下载 Xray JSON</button></div>
+<div id="ready" hidden><div class="actions"><button class="btn primary" type="button" id="copy">复制节点链接</button><button class="btn" type="button" id="download">下载 Xray JSON</button><button class="btn" type="button" id="append">加入下方订阅</button></div>
 <details class="more" id="reveal"><summary>查看节点链接</summary><label for="uri-out">VLESS 分享链接</label><textarea readonly id="uri-out" class="mono" rows="4" spellcheck="false"></textarea></details>
 <p class="notice" id="result-status" role="status"></p></div>
 <div class="guide"><p><strong>如何使用</strong></p><p>复制节点链接，在 v2rayN 等 Xray 客户端中从剪贴板导入并选中节点。下载的 JSON 可供本机 Xray 使用，SOCKS 端口为 <code>127.0.0.1:10808</code>。</p><p>节点链接和下载文件都含有连接凭据，请仅保存到可信设备。</p></div>
 </section>
-</div><noscript><p class="notice error">请启用 JavaScript 后在浏览器内生成配置。</p></noscript>
+</div>
+<section id="bundle" class="card bundle" aria-labelledby="bundle-title">
+  <h2 id="bundle-title">合并多条节点链接</h2>
+  <p class="sub">请只放入同一成员的链接。可直接粘贴两条 VLESS REALITY 链接（TCP 和 gRPC），也支持其他 VLESS 和 Hysteria 2 链接。每行一条，最多 16 条。</p>
+  <label for="bundle-links">个人节点列表</label>
+  <textarea id="bundle-links" rows="5" class="mono" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="vless://…#TCP&#10;vless://…#gRPC"></textarea>
+  <div class="actions">
+    <button class="btn primary" type="button" id="copy-bundle">复制全部链接</button>
+    <button class="btn" type="button" id="download-bundle">下载 Base64 订阅</button>
+    <button class="link-button" type="button" id="clear-bundle">清空列表</button>
+  </div>
+  <p class="notice" id="bundle-status" role="status"></p>
+  <p class="hint">导出的是当前列表的副本，无法自动更新。Base64 可直接解码，请妥善保管下载文件和剪贴板内容。</p>
+</section>
+<noscript><p class="notice error">请启用 JavaScript 后在浏览器内生成配置。</p></noscript>
 </main>
 <script>
 "use strict";
@@ -153,19 +170,89 @@ el("copy").addEventListener("click",async () => {
   try { await navigator.clipboard.writeText(built.uri); message("result-status","已复制，可在客户端从剪贴板导入。"); }
   catch { el("reveal").open = true; el("uri-out").focus(); el("uri-out").select(); message("result-status","请手动复制已选中的链接。"); }
 });
-el("download").addEventListener("click",() => {
-  if (!built) return;
-  const objectURL = URL.createObjectURL(new Blob([JSON.stringify(built.config,null,2)+"\n"],{type:"application/json"}));
-  const link=document.createElement("a"); link.href=objectURL; link.download="xray-client.json";
+function download(content, type, filename) {
+  const objectURL = URL.createObjectURL(new Blob([content],{type}));
+  const link=document.createElement("a"); link.href=objectURL; link.download=filename;
   document.body.append(link); link.click(); link.remove();
   setTimeout(() => URL.revokeObjectURL(objectURL),1000);
+}
+el("download").addEventListener("click",() => {
+  if (built) download(JSON.stringify(built.config,null,2)+"\n","application/json","xray-client.json");
+});
+
+function bundleLinks(value) {
+  const links = [];
+  const seen = new Set();
+  for (const [index, raw] of value.split(/\r?\n/).entries()) {
+    const link = raw.trim();
+    if (!link) continue;
+    if (links.length === 16) throw Error("同一订阅最多包含 16 个节点。");
+    try {
+      if (link.length > 4096 || !/^(vless|hy2|hysteria2):\/\//.test(link) || /\s/.test(link) ||
+          /[\x00-\x1f\x7f-\x9f\u2028\u2029]/.test(decodeURIComponent(link))) throw Error();
+      const url = new URL(link);
+      hostname(url.hostname,true);
+      if (!url.username || !(Number(url.port) > 0) || !["","/"].includes(url.pathname) ||
+          link.split("://")[1].split(/[/?#]/)[0].split("@").length !== 2) throw Error();
+      if (url.protocol === "vless:" && (url.password || !/^[a-f\d]{8}(?:-[a-f\d]{4}){3}-[a-f\d]{12}$/i.test(url.username))) throw Error();
+      for (const key of url.searchParams.keys()) {
+        if (/^(private[_-]?key|pvk)$/i.test(key) || url.searchParams.getAll(key).length > 1) throw Error();
+      }
+    } catch { throw Error("第 " + (index + 1) + " 行无效，请检查客户端链接、凭据、地址和端口。"); }
+    const endpoint = link.split("#")[0];
+    if (seen.has(endpoint)) throw Error("第 " + (index + 1) + " 行与已有节点重复，请移除重复链接。");
+    seen.add(endpoint);
+    links.push(link);
+  }
+  if (!links.length) throw Error("请先加入节点链接。");
+  return links;
+}
+function encodeBundle(links) {
+  const bytes = new TextEncoder().encode(links.join("\n") + "\n");
+  let binary = "";
+  for (const byte of bytes) binary += String.fromCharCode(byte);
+  return btoa(binary);
+}
+const list = el("bundle-links");
+const bundleStatus = (text, error) => message("bundle-status",text,error);
+list.addEventListener("input",() => bundleStatus(""));
+el("append").addEventListener("click",() => {
+  if (!built) return;
+  try {
+    const links = bundleLinks(list.value + "\n" + built.uri);
+    list.value = links.join("\n");
+    list.focus();
+    bundleStatus("已加入，当前共 " + links.length + " 个节点。");
+  } catch (error) { list.focus(); bundleStatus(error.message,true); }
+});
+el("copy-bundle").addEventListener("click",async () => {
+  let links;
+  try { links = bundleLinks(list.value); }
+  catch (error) { bundleStatus(error.message,true); return; }
+  try {
+    await navigator.clipboard.writeText(links.join("\n"));
+    bundleStatus("已复制 " + links.length + " 条链接，可在客户端从剪贴板导入。");
+  } catch {
+    list.focus(); list.select();
+    bundleStatus("请手动复制选中的链接。");
+  }
+});
+el("download-bundle").addEventListener("click",() => {
+  try {
+    const links = bundleLinks(list.value);
+    download(encodeBundle(links) + "\n","text/plain;charset=utf-8","node-desk.txt");
+    bundleStatus("已生成包含 " + links.length + " 个节点的订阅文件。");
+  } catch (error) { bundleStatus(error.message,true); }
+});
+el("clear-bundle").addEventListener("click",() => {
+  list.value = ""; bundleStatus(""); list.focus();
 });
 function resetPage() {
   el("params").reset(); el("uri-in").value=""; el("importer").hidden=true;
   el("toggle-import").setAttribute("aria-expanded","false"); message("import-status",""); clearOutput();
 }
 el("clear").addEventListener("click",() => { resetPage(); el("host").focus(); });
-window.addEventListener("pagehide",resetPage);
+window.addEventListener("pagehide",() => { resetPage(); list.value = ""; bundleStatus(""); });
 </script>
 </body>
 </html>
